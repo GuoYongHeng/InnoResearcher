@@ -86,21 +86,21 @@
       sum3_title: "#1 Open-Source on Flash + Pluggable DBs",
       sum3_desc:
         "Delivers 56.79 (#2 Overall, #1 Open-Source) on DeepSeek-V4.1-Flash across 22 DRB1 domains, and plugs directly into vertical knowledge corpora such as our 670,000+ Chinese education papers database.",
-      caps_title_sub: "Ranked #1 Open-Source & #2 Overall on DRB1",
+      caps_title_sub: "Engineered for Verifiable Research Depth",
       caps_intro:
-        "Developed at the Shanghai Institute of AI for Education (iAIE, ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—reaching 56.79 on DeepResearch Bench (GPT-5.5), outperforming proprietary Cellcog Max (56.72) and open-source EvoCrew (56.32) while sitting just 0.03 behind closed-source #1.",
+        "Developed at the Shanghai Institute of AI for Education (iAIE, ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—reaching 56.79 on DeepResearch Bench (GPT-5.5) while extending cleanly to vertical academic corpora.",
       pil1_title: "Strict Whitelist Citation Traceability",
       pil1_desc:
-        "18,308 DRB1 reference entries plus 357 peer-reviewed Edu DB references (1,623 inline markers) verified with zero internal-ID leaks, zero inline URL clutter, and 0.9999–1.000 structural grounding precision.",
+        "18,308 DRB1 refs + 357 Edu DB peer-reviewed refs (1,623 inline markers) verified with zero internal-ID leaks, zero bare body URLs, and 99.99%+ grounding precision.",
       pil2_title: "Pluggable Web & Vertical Academic Retrieval",
       pil2_desc:
-        "Ships with 13 open retrieval adapters (69–369 verified sources per DRB1 report, median 180) and extends via custom adapters to vertical corpora like the 670k+ Chinese Education Papers DB with full-text Markdown and GB/T 7714 citations.",
+        "Ships with 13 open retrieval adapters (69–369 sources/report on DRB1, median 180) and plugs into vertical corpora like the 670k+ Chinese Edu Papers DB (GB/T 7714).",
       pil3_title: "Quantitative Tables & Instruction Precision",
       pil3_desc:
-        "Leads the DRB1 Top 4 in Instruction Following (56.59) by pairing structured multi-dimensional comparison tables, explicit statistical boundaries, and cross-source reconciliation with disciplined scope adherence.",
+        "Leads the DRB1 Top 4 in Instruction Following (56.59) through structured comparison tables, explicit statistical boundaries, and disciplined scope adherence.",
       pil4_title: "Bilingual Generalization + Full-Continuum Education",
       pil4_desc:
-        "100/100 completion across 22 DRB1 domains (50 EN + 50 ZH) alongside 3 deep empirical reports spanning China's Higher, Vocational, and K-12 Education fusing domestic CSSCI/core journals with international meta-analyses.",
+        "100/100 completion across 22 DRB1 domains (50 EN + 50 ZH) plus 3 full-continuum Chinese education reports fusing core domestic journals with international meta-analyses.",
       dc1_eyebrow: "DeepResearch Bench (DRB1 · GPT-5.5 RACE)",
       dc1_title: "Official Leaderboard Results",
       dc1_status_pending: "Verification In Progress",
@@ -174,9 +174,15 @@
       dyn_read_md: "Raw .md ↗",
       dyn_sources_unit: (n) => `${n} sources`,
       dyn_papers_unit: (n) => `${n} papers`,
+      dyn_completion: "DRB1 Completion (EN+ZH)",
       dyn_en_body: "DRB1 EN Body (50)",
       dyn_zh_body: "DRB1 ZH Body (50)",
       dyn_total_refs: "DRB1 Verified Refs",
+      dyn_domain_foot: (c) =>
+        `Range across 100 tasks: ${c.min_unique_sources}–${c.max_unique_sources} sources (median ${c.median_unique_sources}) · ${c.min_evidence_cards}–${c.max_evidence_cards} cards (median ${c.median_evidence_cards})`,
+      lb_callout_title: "Rank #2 Overall · #1 Open-Source (Apache-2.0)",
+      lb_callout_sub: "Only 0.03 behind closed-source #1 · #1 in Instruction Following (56.59) among Top 4",
+      ws_lang_edu_chip: "ZH · 670k+ Edu DB",
       dyn_foot_pending: "Protocol: 1× official article clean + 3× GPT-5.5 RACE scoring passes (averaged).",
       dyn_foot_verified: "Official DRB1 (GPT-5.5 RACE) Top-4 snapshot · HuggingFace Leaderboard",
       dyn_foot_lb_link: "View Live Leaderboard ↗",
@@ -270,21 +276,21 @@
       sum3_title: "Flash 开源第一 + 可插拔论文库",
       sum3_desc:
         "依托 DeepSeek-V4.1-Flash 在 DRB1 22 学科拿下 56.79（总榜第 2、开源第 1），并可即插即用对接 67 万篇中文教育学论文库等垂域知识库。",
-      caps_title_sub: "DRB1 官方总榜第 2 · 开源系统第 1",
+      caps_title_sub: "以确定性工程约束守住研究深度",
       caps_intro:
-        "InnoResearcher 由华东师范大学上海智能教育研究院（iAIE）研发，在轻量级 DeepSeek-V4.1-Flash 基座上融合严谨证据路由、滚动长文合成与硬性引用契约，在 DeepResearch Bench（GPT-5.5）官方榜单取得 56.79 分，超过闭源 Cellcog Max（56.72）与同基座开源系统 EvoCrew（56.32），仅距闭源榜首 0.03 分。",
+        "InnoResearcher 由华东师范大学上海智能教育研究院（iAIE）研发，在轻量级 DeepSeek-V4.1-Flash 基座上融合严谨证据路由、滚动长文合成与硬性引用契约，在 DeepResearch Bench（GPT-5.5）取得 56.79 分，并可扩展接入专业垂域学术库。",
       pil1_title: "严格白名单引用溯源",
       pil1_desc:
-        "DRB1 100 篇报告累计 18,308 条参考文献 + 教育论文库专题 357 篇同行评议文献（1,623 处行内标注），零内部标记泄露、正文零裸 URL，结构化溯源精度 0.9999–1.000。",
+        "DRB1 18,308 条参考文献 + 教育论文库 357 篇核心文献（1,623 处行内标注），零内部泄露、零正文裸 URL，溯源精度 ≥ 99.99%。",
       pil2_title: "公网与垂域学术库可插拔检索",
       pil2_desc:
-        "Apache-2.0 开源版内置 13 个公开检索适配器（DRB1 单篇覆盖 69–369 独立信源，中位数 180），并支持扩展接入 67 万篇中文教育学论文库，直接获取全文 Markdown 与标准 GB/T 7714 引文。",
+        "Apache-2.0 开源版内置 13 个公开检索适配器（DRB1 单篇 69–369 独立信源，中位数 180），并支持扩展接入 67 万中文教育论文库（GB/T 7714）。",
       pil3_title: "定量对比表与指令遵循领先",
       pil3_desc:
-        "在 DRB1 前四名中位居指令遵循维度第一（56.59），坚持以多维定量对比表、明确统计口径边界与多源交叉印证组织长文。",
+        "在 DRB1 前四名中位居指令遵循维度第一（56.59），以多维定量对比表、清晰统计口径与范围聚焦取代松散拼凑。",
       pil4_title: "22 学科中英均衡 + 全学段教育实证",
       pil4_desc:
-        "兼顾 DRB1 22 学科 100 题（50 英 + 50 中）通用泛化，以及覆盖中国高等教育、职业教育、基础教育全学段的中文核心期刊 + 国际元分析跨语种深度综述。",
+        "兼顾 DRB1 22 学科 100 题（50 英 + 50 中）通用泛化，以及覆盖高教、职教、基础教育全学段的中文核心期刊与国际元分析融合实证。",
       dc1_eyebrow: "DeepResearch Bench (DRB1 · GPT-5.5 RACE)",
       dc1_title: "官方榜单评测结果",
       dc1_status_pending: "官方核验进行中",
@@ -358,9 +364,15 @@
       dyn_read_md: "原始 .md ↗",
       dyn_sources_unit: (n) => `${n} 独立源`,
       dyn_papers_unit: (n) => `${n} 篇论文`,
+      dyn_completion: "DRB1 全量完成（英+中）",
       dyn_en_body: "DRB1 英文篇均 (50)",
       dyn_zh_body: "DRB1 中文篇均 (50)",
       dyn_total_refs: "DRB1 有效参考文献",
+      dyn_domain_foot: (c) =>
+        `100 题区间分布：独立来源 ${c.min_unique_sources}–${c.max_unique_sources}（中位数 ${c.median_unique_sources}） · 证据卡 ${c.min_evidence_cards}–${c.max_evidence_cards}（中位数 ${c.median_evidence_cards}）`,
+      lb_callout_title: "全球总榜第 2 · 开源系统第 1（Apache-2.0）",
+      lb_callout_sub: "仅距闭源榜首 0.03 分 · 指令遵循（56.59）前四第一",
+      ws_lang_edu_chip: "中文 · 67万论文库",
       dyn_foot_pending: "官方流程：统一清洗 1 次 + 3 轮 GPT-5.5 RACE 独立评分取平均。",
       dyn_foot_verified: "DRB1（GPT-5.5 RACE）官方前四实录 · HuggingFace Leaderboard",
       dyn_foot_lb_link: "前往官方实时榜单 ↗",
@@ -859,7 +871,7 @@
     idChip.className = "doc-chip " + (edu ? "chip-emerald" : "chip-indigo");
 
     $("#ws-doc-domain").textContent = state.lang === "zh" ? sample.topic_zh : sample.topic;
-    $("#ws-doc-lang").textContent = edu ? "ZH · 670k+ DB" : sample.lang.toUpperCase();
+    $("#ws-doc-lang").textContent = edu ? t("ws_lang_edu_chip") : sample.lang.toUpperCase();
     $("#ws-doc-cite-std").textContent = edu ? t("ws_gbt_badge") : t("ws_complete_badge");
     $("#ws-doc-title").textContent = displayTitle;
 
@@ -983,10 +995,30 @@
     pill.className = "status-pill " + (isVerified ? "status-verified" : "status-pending");
 
     panel.textContent = "";
-    const note = document.createElement("p");
-    note.className = "dark-note";
-    note.textContent = state.lang === "zh" ? off.note_zh : off.note_en;
-    panel.appendChild(note);
+
+    const split = document.createElement("div");
+    split.className = "lb-hero-split";
+
+    // Left Half: Headline Score Callout + 5 Dimension Bars
+    const leftCol = document.createElement("div");
+    leftCol.className = "lb-hero-left";
+
+    if (isVerified) {
+      const callout = document.createElement("div");
+      callout.className = "lb-score-callout";
+      const big = document.createElement("div");
+      big.className = "lb-score-big";
+      big.textContent = off.overall.toFixed(2);
+      const meta = document.createElement("div");
+      meta.className = "lb-score-meta";
+      const st = document.createElement("strong");
+      st.textContent = t("lb_callout_title");
+      const sp = document.createElement("span");
+      sp.textContent = t("lb_callout_sub");
+      meta.append(st, sp);
+      callout.append(big, meta);
+      leftCol.appendChild(callout);
+    }
 
     const dims = [
       { key: "overall", label: t("dim_overall"), val: off.overall, accent: "#34d399" },
@@ -996,11 +1028,11 @@
       { key: "readability", label: t("dim_read"), val: off.readability, accent: "#a78bfa" },
     ];
 
-    const W = 500;
-    const rowH = 28;
+    const W = 470;
+    const rowH = 29;
     const H = dims.length * rowH + 6;
     const labelW = 148;
-    const barMax = 282;
+    const barMax = 262;
     const svg = createSvgEl("svg", {
       viewBox: `0 0 ${W} ${H}`,
       role: "img",
@@ -1052,33 +1084,14 @@
         });
         valTxt.textContent = pct.toFixed(2);
         svg.appendChild(valTxt);
-      } else {
-        svg.appendChild(
-          createSvgEl("rect", {
-            x: labelW + 2,
-            y: y + 5,
-            width: barMax - 4,
-            height: 10,
-            rx: 5,
-            fill: "none",
-            stroke: "rgba(139,151,255,0.3)",
-            "stroke-dasharray": "4 4",
-          })
-        );
-        const valTxt = createSvgEl("text", {
-          x: labelW + barMax + 10,
-          y: y + 14,
-          fill: "#fcd34d",
-          "font-size": 11.5,
-          "font-weight": 600,
-        });
-        valTxt.textContent = "Pending";
-        svg.appendChild(valTxt);
       }
     });
-    panel.appendChild(svg);
+    leftCol.appendChild(svg);
+    split.appendChild(leftCol);
 
-    // Official Top-4 Leaderboard Comparison Table
+    // Right Half: Clean Full-Breathing Official Top-4 Leaderboard Table
+    const rightCol = document.createElement("div");
+    rightCol.className = "lb-hero-right";
     const rows = Array.isArray(off.leaderboard_top4) ? off.leaderboard_top4 : [];
     if (isVerified && rows.length > 0) {
       const best = {
@@ -1114,25 +1127,40 @@
       table.appendChild(thead);
 
       const tbody = document.createElement("tbody");
-      const medals = { 1: "🥇", 2: "🥈", 3: "🥉" };
       rows.forEach((r) => {
         const tr = document.createElement("tr");
         if (r.highlight) tr.className = "lb-row-ours";
 
         const tdRank = document.createElement("td");
-        tdRank.textContent = medals[r.rank] ? `${medals[r.rank]} ${r.rank}` : String(r.rank);
+        const rk = document.createElement("span");
+        rk.className = `lb-rank-badge lb-rank-${r.rank}`;
+        rk.textContent = String(r.rank);
+        tdRank.appendChild(rk);
 
         const tdModel = document.createElement("td");
-        const nameWrap = document.createElement("span");
-        nameWrap.className = "lb-model-name";
-        nameWrap.appendChild(document.createTextNode(r.model));
-        if (r.highlight) {
-          const badge = document.createElement("span");
-          badge.className = "lb-oss-pill";
-          badge.textContent = t("lb_oss_tag");
-          nameWrap.appendChild(badge);
+        const cell = document.createElement("div");
+        cell.className = "lb-model-cell";
+        const mainLine = document.createElement("div");
+        mainLine.className = "lb-model-main";
+        // Split parenthetical backbone cleanly into sub-line so names never break mid-word
+        const mParts = r.model.match(/^(.+?)\s*\(([^)]+)\)$/);
+        if (mParts) {
+          mainLine.appendChild(document.createTextNode(mParts[1].trim()));
+          if (r.highlight) {
+            const badge = document.createElement("span");
+            badge.className = "lb-oss-pill";
+            badge.textContent = t("lb_oss_tag");
+            mainLine.appendChild(badge);
+          }
+          const subLine = document.createElement("span");
+          subLine.className = "lb-model-sub";
+          subLine.textContent = mParts[2].trim();
+          cell.append(mainLine, subLine);
+        } else {
+          mainLine.appendChild(document.createTextNode(r.model));
+          cell.appendChild(mainLine);
         }
-        tdModel.appendChild(nameWrap);
+        tdModel.appendChild(cell);
 
         const metricKeys = [
           "overall",
@@ -1159,12 +1187,15 @@
       });
       table.appendChild(tbody);
       wrap.appendChild(table);
-      panel.appendChild(wrap);
+      rightCol.appendChild(wrap);
     }
+    split.appendChild(rightCol);
+    panel.appendChild(split);
 
     const kpiRow = document.createElement("div");
     kpiRow.className = "dark-metric-row";
     const kpis = [
+      { v: `${corpus.total_tasks} / ${corpus.total_tasks}`, l: t("dyn_completion") },
       { v: `${(corpus.en_mean_body_chars / 1000).toFixed(1)}k`, l: t("dyn_en_body") },
       { v: `${(corpus.zh_mean_body_chars / 1000).toFixed(1)}k`, l: t("dyn_zh_body") },
       { v: corpus.total_reference_entries.toLocaleString(), l: t("dyn_total_refs") },
@@ -1183,17 +1214,8 @@
 
     foot.textContent = "";
     const footText = document.createElement("span");
-    footText.textContent = isVerified ? t("dyn_foot_verified") : t("dyn_foot_pending");
+    footText.textContent = state.lang === "zh" ? off.note_zh : off.note_en;
     foot.appendChild(footText);
-    if (isVerified) {
-      const a = document.createElement("a");
-      a.className = "dark-foot-link";
-      a.href = off.leaderboard_url || LEADERBOARD_URL;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = t("dyn_foot_lb_link");
-      foot.appendChild(a);
-    }
   }
 
   function renderDomainChart() {
@@ -1203,11 +1225,11 @@
     const allDomains = state.metrics.domains || [];
     const list = state.showAllDomains ? allDomains : allDomains.slice(0, 10);
 
-    const W = 520;
-    const rowH = 26;
-    const labelW = 156;
-    const barArea = 285;
-    const H = list.length * rowH + 8;
+    const W = 548;
+    const rowH = state.showAllDomains ? 27 : (state.lang === "en" ? 44 : 40);
+    const labelW = 172;
+    const barArea = 282;
+    const H = list.length * rowH + 6;
     const maxVal = Math.max(450, ...allDomains.map((d) => d.avg_cards));
 
     const svg = createSvgEl("svg", {
@@ -1217,15 +1239,15 @@
     });
 
     list.forEach((d, idx) => {
-      const y = idx * rowH + 4;
+      const y = idx * rowH + (state.showAllDomains ? 4 : 8);
       const name = state.lang === "zh" ? d.topic_zh : d.topic;
-      const shortName = name.length > 20 ? name.slice(0, 19) + "…" : name;
+      const shortName = name.length > 22 ? name.slice(0, 21) + "…" : name;
 
       const lbl = createSvgEl("text", {
         x: 0,
-        y: y + 14,
+        y: y + 15,
         fill: "#d6dcff",
-        "font-size": 11.5,
+        "font-size": 11.8,
         "font-weight": d.topic === "Education & Jobs" ? 700 : 500,
       });
       lbl.textContent = `${shortName} (${d.count})`;
@@ -1237,9 +1259,9 @@
           x: labelW,
           y: y + 4,
           width: cardW,
-          height: 12,
-          rx: 6,
-          fill: "rgba(56, 189, 248, 0.36)",
+          height: 13,
+          rx: 6.5,
+          fill: "rgba(56, 189, 248, 0.34)",
         })
       );
 
@@ -1249,24 +1271,29 @@
           x: labelW,
           y: y + 4,
           width: srcW,
-          height: 12,
-          rx: 6,
+          height: 13,
+          rx: 6.5,
           fill: "#7480ff",
         })
       );
 
       const num = createSvgEl("text", {
-        x: labelW + cardW + 7,
-        y: y + 14,
+        x: labelW + cardW + 8,
+        y: y + 15,
         fill: "#c8d0f8",
-        "font-size": 10.8,
+        "font-size": 11.2,
         "font-weight": 600,
       });
-      num.textContent = `${d.avg_sources} / ${d.avg_cards}`;
+      num.textContent = `${Number(d.avg_sources).toFixed(1)} / ${Number(d.avg_cards).toFixed(1)}`;
       svg.appendChild(num);
     });
 
     wrap.appendChild(svg);
+
+    const domFoot = $("#domain-card-foot");
+    if (domFoot && state.metrics.corpus) {
+      domFoot.textContent = t("dyn_domain_foot")(state.metrics.corpus);
+    }
   }
 
   /* ---------- Vertical Academic Showcase: 670k+ Edu Papers DB ---------- */

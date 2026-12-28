@@ -14,7 +14,7 @@
     "license": "Apache-2.0",
     "leaderboard_url": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
     "note_en": "Officially verified on the DeepResearch Bench (DRB1 · GPT-5.5 RACE) leaderboard: #2 Overall globally (0.03 behind closed-source #1) and #1 Open-Source (Apache-2.0), leading the Top 4 in Instruction Following (56.59) on a lightweight DeepSeek-V4.1-Flash backbone.",
-    "note_zh": "已在 DeepResearch Bench（DRB1 · GPT-5.5 RACE）官方榜单正式发布：全球总榜第 2（仅距闭源第 1 名 0.03 分）、开源系统第 1（Apache-2.0），依托轻量级 DeepSeek-V4.1-Flash 基座在指令遵循维度（56.59）位居前四之首。",
+    "note_zh": "已在 DeepResearch Bench（DRB1 · GPT-5.5 RACE）官方榜单正式发布：全球总榜第 2（仅距闭源榜首 0.03 分）、开源系统第 1（Apache-2.0），依托 DeepSeek-V4.1-Flash 在指令遵循（56.59）位列前四第一。",
     "overall": 56.79,
     "comprehensiveness": 57.64,
     "insight": 58.1,

@@ -303,15 +303,32 @@
     <!-- Section 3: Official DRB1 Leaderboard & Core Capabilities -->
     <section id="capabilities" class="section caps-section">
       <div class="container">
+        <!-- Full-Width Official DRB1 Leaderboard Spotlight Card -->
+        <div class="dark-card lb-hero-card">
+          <div class="dark-card-head lb-hero-head">
+            <div>
+              <div class="dark-eyebrow" data-i18n="dc1_eyebrow">DeepResearch Bench (DRB1 · GPT-5.5 RACE)</div>
+              <h2 class="lb-hero-title" data-i18n="dc1_title">Official Leaderboard Results</h2>
+            </div>
+            <div class="lb-hero-badges">
+              <span id="official-status-pill" class="status-pill status-verified" data-i18n="dc1_status_verified">Official #2 · #1 Open-Source</span>
+              <a class="lb-live-btn" href="https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard" target="_blank" rel="noopener noreferrer" data-i18n="dyn_foot_lb_link">View Live Leaderboard ↗</a>
+            </div>
+          </div>
+          <div id="official-score-panel" class="lb-hero-body"></div>
+          <div class="dark-card-foot" id="official-score-foot"></div>
+        </div>
+
+        <!-- Balanced 2-Column Row: Core Capabilities (Left) + Domain Telemetry (Right) -->
         <div class="caps-grid">
           <!-- Left Column: Narrative + 4 Stacked Soft-Lavender Feature Cards -->
           <div class="caps-left">
             <h2 class="caps-heading">
               <span>InnoResearcher</span>
-              <span class="caps-heading-sub" data-i18n="caps_title_sub">Ranked #1 Open-Source &amp; #2 Overall on DRB1</span>
+              <span class="caps-heading-sub" data-i18n="caps_title_sub">Engineered for Verifiable Research Depth</span>
             </h2>
             <p class="caps-intro" data-i18n="caps_intro">
-              Developed at the Shanghai Institute of AI for Education (iAIE, ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—reaching 56.79 on DeepResearch Bench (GPT-5.5), outperforming proprietary Cellcog Max (56.72) and open-source EvoCrew (56.32) while sitting just 0.03 behind closed-source #1.
+              Developed at the Shanghai Institute of AI for Education (iAIE, ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—reaching 56.79 on DeepResearch Bench (GPT-5.5) while extending cleanly to vertical academic corpora.
             </p>
 
             <div class="pillar-stack">
@@ -324,7 +341,7 @@
                 </div>
                 <div>
                   <h3 data-i18n="pil1_title">Strict Whitelist Citation Traceability</h3>
-                  <p data-i18n="pil1_desc">18,308 DRB1 reference entries plus 357 peer-reviewed Edu DB references (1,623 inline markers) verified with zero internal-ID leaks, zero inline URL clutter, and 0.9999–1.000 structural grounding precision.</p>
+                  <p data-i18n="pil1_desc">18,308 DRB1 refs + 357 Edu DB peer-reviewed refs (1,623 inline markers) verified with zero internal-ID leaks, zero bare body URLs, and 99.99%+ grounding precision.</p>
                 </div>
               </div>
 
@@ -337,7 +354,7 @@
                 </div>
                 <div>
                   <h3 data-i18n="pil2_title">Pluggable Web &amp; Vertical Academic Retrieval</h3>
-                  <p data-i18n="pil2_desc">Ships with 13 open retrieval adapters (69–369 verified sources per DRB1 report, median 180) and extends via custom adapters to vertical corpora like the 670k+ Chinese Education Papers DB with full-text Markdown and GB/T 7714 citations.</p>
+                  <p data-i18n="pil2_desc">Ships with 13 open retrieval adapters (69–369 sources/report on DRB1, median 180) and plugs into vertical corpora like the 670k+ Chinese Edu Papers DB (GB/T 7714).</p>
                 </div>
               </div>
 
@@ -350,7 +367,7 @@
                 </div>
                 <div>
                   <h3 data-i18n="pil3_title">Quantitative Tables &amp; Instruction Precision</h3>
-                  <p data-i18n="pil3_desc">Leads the DRB1 Top 4 in Instruction Following (56.59) by pairing structured multi-dimensional comparison tables, explicit statistical boundaries, and cross-source reconciliation with disciplined scope adherence.</p>
+                  <p data-i18n="pil3_desc">Leads the DRB1 Top 4 in Instruction Following (56.59) through structured comparison tables, explicit statistical boundaries, and disciplined scope adherence.</p>
                 </div>
               </div>
 
@@ -363,29 +380,15 @@
                 </div>
                 <div>
                   <h3 data-i18n="pil4_title">Bilingual Generalization + Full-Continuum Education</h3>
-                  <p data-i18n="pil4_desc">100/100 completion across 22 DRB1 domains (50 EN + 50 ZH) alongside 3 deep empirical reports spanning China's Higher, Vocational, and K-12 Education fusing domestic CSSCI/core journals with international meta-analyses.</p>
+                  <p data-i18n="pil4_desc">100/100 completion across 22 DRB1 domains (50 EN + 50 ZH) plus 3 full-continuum Chinese education reports fusing core domestic journals with international meta-analyses.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Two High-Contrast Dark Indigo Data Cards -->
+          <!-- Right Column: 100-Task Evidence Depth Across 22 Domains -->
           <div class="caps-right">
-            <!-- Dark Card 1: Official DRB1 GPT-5.5 Verified Scores + Top-4 Leaderboard -->
-            <div class="dark-card">
-              <div class="dark-card-head">
-                <div>
-                  <div class="dark-eyebrow" data-i18n="dc1_eyebrow">DeepResearch Bench (DRB1 · GPT-5.5 RACE)</div>
-                  <h3 class="dark-title" data-i18n="dc1_title">Official Leaderboard Results</h3>
-                </div>
-                <span id="official-status-pill" class="status-pill status-verified" data-i18n="dc1_status_verified">Official #2 · #1 Open-Source</span>
-              </div>
-              <div id="official-score-panel" class="dark-card-body"></div>
-              <div class="dark-card-foot" id="official-score-foot"></div>
-            </div>
-
-            <!-- Dark Card 2: 100-Task Evidence Depth Across 22 Domains -->
-            <div class="dark-card">
+            <div class="dark-card domain-dark-card">
               <div class="dark-card-head">
                 <div>
                   <div class="dark-eyebrow" data-i18n="dc2_eyebrow">100-Task DRB1 Verified Telemetry</div>
@@ -398,6 +401,7 @@
                 <span class="legend-item"><i class="dot-crd"></i><span data-i18n="legend_crd">Avg. Evidence Cards</span></span>
               </div>
               <div id="domain-chart-wrap" class="domain-chart-wrap"></div>
+              <div class="dark-card-foot domain-card-foot" id="domain-card-foot"></div>
             </div>
           </div>
         </div>
