@@ -16,6 +16,7 @@
   const REPO_BASE = "https://github.com/SawyerCooper/InnoResearcher/blob/main/";
   const LEADERBOARD_URL =
     "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard";
+  const ASSET_VER = "20261227v5";
 
   const I18N = {
     en: {
@@ -182,6 +183,14 @@
         `Range across 100 tasks: ${c.min_unique_sources}–${c.max_unique_sources} sources (median ${c.median_unique_sources}) · ${c.min_evidence_cards}–${c.max_evidence_cards} cards (median ${c.median_evidence_cards})`,
       lb_callout_title: "Rank #2 Overall · #1 Open-Source (Apache-2.0)",
       lb_callout_sub: "Only 0.03 behind closed-source #1 · #1 in Instruction Following (56.59) among Top 4",
+      lb_fact_gap_k: "Gap to Closed #1",
+      lb_fact_gap_v: "-0.03 pts",
+      lb_fact_inst_k: "Instruction Following",
+      lb_fact_inst_v: "56.59 (#1 in Top 4)",
+      lb_fact_oss_k: "vs. #2 Open-Source",
+      lb_fact_oss_v: "+0.47 (same Flash)",
+      lb_fact_model_k: "Backbone",
+      lb_fact_model_v: "DeepSeek-V4.1-Flash",
       ws_lang_edu_chip: "ZH · 670k+ Edu DB",
       dyn_foot_pending: "Protocol: 1× official article clean + 3× GPT-5.5 RACE scoring passes (averaged).",
       dyn_foot_verified: "Official DRB1 (GPT-5.5 RACE) Top-4 snapshot · HuggingFace Leaderboard",
@@ -372,6 +381,14 @@
         `100 题区间分布：独立来源 ${c.min_unique_sources}–${c.max_unique_sources}（中位数 ${c.median_unique_sources}） · 证据卡 ${c.min_evidence_cards}–${c.max_evidence_cards}（中位数 ${c.median_evidence_cards}）`,
       lb_callout_title: "全球总榜第 2 · 开源系统第 1（Apache-2.0）",
       lb_callout_sub: "仅距闭源榜首 0.03 分 · 指令遵循（56.59）前四第一",
+      lb_fact_gap_k: "距闭源榜首",
+      lb_fact_gap_v: "仅差 0.03 分",
+      lb_fact_inst_k: "指令遵循 Inst",
+      lb_fact_inst_v: "56.59（前四第 1）",
+      lb_fact_oss_k: "领先开源第 2",
+      lb_fact_oss_v: "+0.47（同基座）",
+      lb_fact_model_k: "基座模型",
+      lb_fact_model_v: "DeepSeek-V4.1-Flash",
       ws_lang_edu_chip: "中文 · 67万论文库",
       dyn_foot_pending: "官方流程：统一清洗 1 次 + 3 轮 GPT-5.5 RACE 独立评分取平均。",
       dyn_foot_verified: "DRB1（GPT-5.5 RACE）官方前四实录 · HuggingFace Leaderboard",
@@ -461,7 +478,9 @@
   }
 
   function syncArchitectureAssets() {
-    const src = state.lang === "zh" ? "assets/architecture-zh.svg" : "assets/architecture-en.svg";
+    const src =
+      (state.lang === "zh" ? "assets/architecture-zh.svg" : "assets/architecture-en.svg") +
+      `?v=${ASSET_VER}`;
     const img = $("#arch-diagram-img");
     const lbImg = $("#arch-lightbox-img");
     if (img) img.src = src;
@@ -913,7 +932,7 @@
       loading.textContent = t("dyn_loading_report");
       bodyEl.appendChild(loading);
       try {
-        full = await fetch(sample.full_data_path).then((r) => r.json());
+        full = await fetch(`${sample.full_data_path}?v=${ASSET_VER}`).then((r) => r.json());
         state.fullCache[cacheKey] = full;
       } catch (err) {
         if (reqId === state.wsLoadSeq) {
@@ -992,107 +1011,54 @@
 
     const isVerified = off.status === "verified" && typeof off.overall === "number";
     pill.textContent = isVerified ? t("dc1_status_verified") : t("dc1_status_pending");
-    pill.className = "status-pill " + (isVerified ? "status-verified" : "status-pending");
 
     panel.textContent = "";
 
     const split = document.createElement("div");
     split.className = "lb-hero-split";
 
-    // Left Half: Headline Score Callout + 5 Dimension Bars
-    const leftCol = document.createElement("div");
-    leftCol.className = "lb-hero-left";
+    // Left Column: Compact Dark-Indigo Score Summary Tile (Zero redundant bars!)
+    const summaryTile = document.createElement("div");
+    summaryTile.className = "lb-summary-tile";
 
-    if (isVerified) {
-      const callout = document.createElement("div");
-      callout.className = "lb-score-callout";
-      const big = document.createElement("div");
-      big.className = "lb-score-big";
-      big.textContent = off.overall.toFixed(2);
-      const meta = document.createElement("div");
-      meta.className = "lb-score-meta";
-      const st = document.createElement("strong");
-      st.textContent = t("lb_callout_title");
+    const scoreRow = document.createElement("div");
+    scoreRow.className = "lb-score-row";
+    const big = document.createElement("div");
+    big.className = "lb-score-big";
+    big.textContent = isVerified ? off.overall.toFixed(2) : "—";
+    const tag = document.createElement("span");
+    tag.className = "lb-score-tag";
+    tag.textContent = t("lb_oss_tag");
+    scoreRow.append(big, tag);
+
+    const headline = document.createElement("p");
+    headline.className = "lb-summary-headline";
+    headline.textContent = t("lb_callout_title");
+
+    const facts = document.createElement("ul");
+    facts.className = "lb-summary-facts";
+    [
+      [t("lb_fact_gap_k"), t("lb_fact_gap_v")],
+      [t("lb_fact_inst_k"), t("lb_fact_inst_v")],
+      [t("lb_fact_oss_k"), t("lb_fact_oss_v")],
+      [t("lb_fact_model_k"), t("lb_fact_model_v")],
+    ].forEach(([k, v]) => {
+      const li = document.createElement("li");
       const sp = document.createElement("span");
-      sp.textContent = t("lb_callout_sub");
-      meta.append(st, sp);
-      callout.append(big, meta);
-      leftCol.appendChild(callout);
-    }
-
-    const dims = [
-      { key: "overall", label: t("dim_overall"), val: off.overall, accent: "#34d399" },
-      { key: "comprehensiveness", label: t("dim_comp"), val: off.comprehensiveness, accent: "#6370f8" },
-      { key: "insight", label: t("dim_ins"), val: off.insight, accent: "#818cf8" },
-      { key: "instruction_following", label: t("dim_inst"), val: off.instruction_following, accent: "#38bdf8" },
-      { key: "readability", label: t("dim_read"), val: off.readability, accent: "#a78bfa" },
-    ];
-
-    const W = 470;
-    const rowH = 29;
-    const H = dims.length * rowH + 6;
-    const labelW = 148;
-    const barMax = 262;
-    const svg = createSvgEl("svg", {
-      viewBox: `0 0 ${W} ${H}`,
-      role: "img",
-      "aria-label": "Official DRB1 GPT-5.5 RACE dimension scores for InnoResearcher",
+      sp.textContent = k;
+      const st = document.createElement("strong");
+      st.textContent = v;
+      li.append(sp, st);
+      facts.appendChild(li);
     });
 
-    dims.forEach((d, idx) => {
-      const y = idx * rowH + 5;
-      const lbl = createSvgEl("text", {
-        x: 0,
-        y: y + 14,
-        fill: idx === 0 ? "#ffffff" : "#d9dfff",
-        "font-size": 12,
-        "font-weight": idx === 0 ? 700 : 500,
-      });
-      lbl.textContent = d.label;
-      svg.appendChild(lbl);
+    summaryTile.append(scoreRow, headline, facts);
+    split.appendChild(summaryTile);
 
-      svg.appendChild(
-        createSvgEl("rect", {
-          x: labelW,
-          y: y + 3,
-          width: barMax,
-          height: 14,
-          rx: 7,
-          fill: "rgba(255,255,255,0.08)",
-        })
-      );
-
-      if (isVerified && typeof d.val === "number") {
-        const pct = d.val <= 1 ? d.val * 100 : d.val;
-        const bw = Math.max(8, Math.min(barMax, (pct / 100) * barMax));
-        svg.appendChild(
-          createSvgEl("rect", {
-            x: labelW,
-            y: y + 3,
-            width: bw,
-            height: 14,
-            rx: 7,
-            fill: d.accent,
-          })
-        );
-        const valTxt = createSvgEl("text", {
-          x: labelW + barMax + 10,
-          y: y + 14,
-          fill: idx === 0 ? "#6ee7b7" : "#ffffff",
-          "font-size": 12.2,
-          "font-weight": 700,
-        });
-        valTxt.textContent = pct.toFixed(2);
-        svg.appendChild(valTxt);
-      }
-    });
-    leftCol.appendChild(svg);
-    split.appendChild(leftCol);
-
-    // Right Half: Clean Full-Breathing Official Top-4 Leaderboard Table
-    const rightCol = document.createElement("div");
-    rightCol.className = "lb-hero-right";
+    // Right Column: Crisp Light Glass Official Top-4 Leaderboard Table
     const rows = Array.isArray(off.leaderboard_top4) ? off.leaderboard_top4 : [];
+    const wrap = document.createElement("div");
+    wrap.className = "lb-table-wrap";
     if (isVerified && rows.length > 0) {
       const best = {
         overall: Math.max(...rows.map((r) => r.overall)),
@@ -1102,8 +1068,6 @@
         readability: Math.max(...rows.map((r) => r.readability)),
       };
 
-      const wrap = document.createElement("div");
-      wrap.className = "lb-table-wrap";
       const table = document.createElement("table");
       table.className = "lb-table";
 
@@ -1142,7 +1106,6 @@
         cell.className = "lb-model-cell";
         const mainLine = document.createElement("div");
         mainLine.className = "lb-model-main";
-        // Split parenthetical backbone cleanly into sub-line so names never break mid-word
         const mParts = r.model.match(/^(.+?)\s*\(([^)]+)\)$/);
         if (mParts) {
           mainLine.appendChild(document.createTextNode(mParts[1].trim()));
@@ -1187,35 +1150,28 @@
       });
       table.appendChild(tbody);
       wrap.appendChild(table);
-      rightCol.appendChild(wrap);
     }
-    split.appendChild(rightCol);
+    split.appendChild(wrap);
     panel.appendChild(split);
-
-    const kpiRow = document.createElement("div");
-    kpiRow.className = "dark-metric-row";
-    const kpis = [
-      { v: `${corpus.total_tasks} / ${corpus.total_tasks}`, l: t("dyn_completion") },
-      { v: `${(corpus.en_mean_body_chars / 1000).toFixed(1)}k`, l: t("dyn_en_body") },
-      { v: `${(corpus.zh_mean_body_chars / 1000).toFixed(1)}k`, l: t("dyn_zh_body") },
-      { v: corpus.total_reference_entries.toLocaleString(), l: t("dyn_total_refs") },
-    ];
-    kpis.forEach((k) => {
-      const box = document.createElement("div");
-      box.className = "dark-mini-kpi";
-      const st = document.createElement("strong");
-      st.textContent = k.v;
-      const sp = document.createElement("span");
-      sp.textContent = k.l;
-      box.append(st, sp);
-      kpiRow.appendChild(box);
-    });
-    panel.appendChild(kpiRow);
 
     foot.textContent = "";
     const footText = document.createElement("span");
-    footText.textContent = state.lang === "zh" ? off.note_zh : off.note_en;
-    foot.appendChild(footText);
+    footText.textContent = t("dyn_foot_verified");
+    const pills = document.createElement("div");
+    pills.className = "lb-foot-pills";
+    [
+      [`${corpus.total_tasks}/${corpus.total_tasks}`, t("dyn_completion")],
+      [`${(corpus.en_mean_body_chars / 1000).toFixed(1)}k`, t("dyn_en_body")],
+      [`${(corpus.zh_mean_body_chars / 1000).toFixed(1)}k`, t("dyn_zh_body")],
+      [corpus.total_reference_entries.toLocaleString(), t("dyn_total_refs")],
+    ].forEach(([val, lbl]) => {
+      const sp = document.createElement("span");
+      const b = document.createElement("b");
+      b.textContent = val + " ";
+      sp.append(b, document.createTextNode(lbl));
+      pills.appendChild(sp);
+    });
+    foot.append(footText, pills);
   }
 
   function renderDomainChart() {
@@ -1704,9 +1660,9 @@
 
     try {
       const [metrics, catalog, samples] = await Promise.all([
-        fetch("data/metrics.json").then((r) => r.json()),
-        fetch("data/catalog.json").then((r) => r.json()),
-        fetch("data/samples.json").then((r) => r.json()),
+        fetch(`data/metrics.json?v=${ASSET_VER}`).then((r) => r.json()),
+        fetch(`data/catalog.json?v=${ASSET_VER}`).then((r) => r.json()),
+        fetch(`data/samples.json?v=${ASSET_VER}`).then((r) => r.json()),
       ]);
       state.metrics = metrics;
       state.catalog = catalog;
