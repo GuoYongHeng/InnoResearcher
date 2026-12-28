@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InnoResearcher — Evidence-Grounded Deep Research Agent | iAIE, ECNU</title>
-  <meta name="description" content="InnoResearcher (DeepSeek-V4.1-Flash): Evidence-grounded, verifiable long-form deep research agent by Shanghai Institute of AI for Education (iAIE), East China Normal University. DeepResearch Bench (DRB1) 100-task showcase." />
+  <title>InnoResearcher — #1 Open-Source Deep Research Agent on DRB1 | iAIE, ECNU</title>
+  <meta name="description" content="InnoResearcher (DeepSeek-V4.1-Flash): #2 Overall & #1 Open-Source (56.79, Apache-2.0) on DeepResearch Bench (DRB1 · GPT-5.5), extended with a 670,000+ Chinese education academic papers corpus. Developed by iAIE, East China Normal University." />
   <link rel="icon" type="image/svg+xml" href="assets/innoresearcher-logo.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -51,8 +51,9 @@
       <nav class="pill-nav" aria-label="Primary Navigation">
         <a href="#overview" class="nav-pill active" data-section="overview" data-i18n="nav_overview">Overview</a>
         <a href="#architecture" class="nav-pill" data-section="architecture" data-i18n="nav_architecture">Architecture</a>
-        <a href="#capabilities" class="nav-pill" data-section="capabilities" data-i18n="nav_capabilities">Capabilities</a>
-        <a href="#reports" class="nav-pill" data-section="reports" data-i18n="nav_reports">100 Reports</a>
+        <a href="#capabilities" class="nav-pill" data-section="capabilities" data-i18n="nav_capabilities">Leaderboard</a>
+        <a href="#edu-showcase" class="nav-pill" data-section="edu-showcase" data-i18n="nav_edu">Edu Corpus</a>
+        <a href="#reports" class="nav-pill" data-section="reports" data-i18n="nav_reports">103 Reports</a>
         <a href="#ecosystem" class="nav-pill" data-section="ecosystem" data-i18n="nav_ecosystem">Ecosystem</a>
       </nav>
 
@@ -71,26 +72,30 @@
       <div class="container">
         <div class="hero-copy">
           <div class="hero-badge">
-            <span class="badge-plus">+</span>
-            <span data-i18n="hero_badge">DeepResearch Bench (DRB1) · DeepSeek-V4.1-Flash · InnoSpark Ecosystem</span>
+            <span class="badge-rank">★ #1 OSS</span>
+            <span data-i18n="hero_badge">DRB1 Official #2 Overall · #1 Open-Source (56.79) · DeepSeek-V4.1-Flash · InnoSpark Ecosystem</span>
           </div>
           <h1 class="hero-title">
             <span class="hero-line-1" data-i18n="hero_title_1">Evidence-Grounded Deep Research,</span>
             <span class="hero-line-2" data-i18n="hero_title_2">Built for Verifiable Long-Form Synthesis</span>
           </h1>
           <p class="hero-subtitle" data-i18n="hero_subtitle">
-            InnoResearcher autonomously decomposes complex research questions, harvests and structures hundreds of primary sources, and synthesizes publication-grade reports with strict whitelist citation traceability.
+            Achieving 56.79 (#2 Overall, #1 Open-Source under Apache-2.0) on DeepResearch Bench (GPT-5.5) with a lightweight DeepSeek-V4.1-Flash backbone, InnoResearcher extends seamlessly from open-web investigation to a 670,000+ Chinese education academic papers corpus with strict whitelist citation traceability.
           </p>
           <div class="hero-actions">
             <a href="#reports" class="btn btn-primary">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <path d="M4 5h12M4 10h12M4 15h8" stroke-linecap="round" />
               </svg>
-              <span data-i18n="hero_cta_primary">Explore 100 Reports</span>
+              <span data-i18n="hero_cta_primary">Explore 103 Reports</span>
             </a>
-            <a href="https://github.com/SawyerCooper/InnoResearcher/blob/main/data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              <span data-i18n="hero_cta_secondary">Inspect DRB1 JSONL</span>
-              <span aria-hidden="true">→</span>
+            <a href="#edu-showcase" class="btn btn-ghost">
+              <span data-i18n="hero_cta_edu">670k+ Edu Papers Showcase</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span data-i18n="hero_cta_secondary">Official DRB1 Leaderboard</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -124,12 +129,13 @@
           </div>
 
           <div class="workspace-grid">
-            <!-- Left Sidebar: Curated 6 Showcase Tasks -->
-            <aside class="ws-sidebar" aria-label="Curated DRB1 Reports">
+            <!-- Left Sidebar: Curated 9 Showcase Tasks (3 Edu DB + 6 DRB1) -->
+            <aside class="ws-sidebar" aria-label="Curated Full Reports">
               <div class="ws-sidebar-head">
-                <span class="ws-sidebar-label" data-i18n="ws_sidebar_title">Curated Full Reports (6)</span>
-                <div class="ws-lang-filter" role="group" aria-label="Sample Language Filter">
+                <span class="ws-sidebar-label" data-i18n="ws_sidebar_title">Curated Full Reports (9)</span>
+                <div class="ws-lang-filter" role="group" aria-label="Sample Collection Filter">
                   <button type="button" class="mini-pill active" data-sample-lang="all" data-i18n="filter_all">All</button>
+                  <button type="button" class="mini-pill mini-pill-edu" data-sample-lang="edu_db" data-i18n="filter_edu">670k+ Edu</button>
                   <button type="button" class="mini-pill" data-sample-lang="en">EN</button>
                   <button type="button" class="mini-pill" data-sample-lang="zh">中文</button>
                 </div>
@@ -137,21 +143,22 @@
               <div id="ws-sample-list" class="ws-sample-list"></div>
               <div class="ws-sidebar-footer">
                 <div class="ws-status-dot"></div>
-                <span data-i18n="ws_sidebar_note">Scroll full reports, click any outline heading to jump, or click any [n] citation to verify its source.</span>
+                <span data-i18n="ws_sidebar_note">Scroll full reports, click any outline heading to jump, or click any [n] citation to verify its source or GB/T 7714 reference.</span>
               </div>
             </aside>
 
             <!-- Center Pane: Complete Rendered Report -->
             <article class="ws-document" id="ws-doc-scroll">
               <div class="ws-doc-meta">
-                <span id="ws-doc-id" class="doc-chip chip-indigo">Task #71</span>
+                <span id="ws-doc-id" class="doc-chip chip-indigo">Task #071</span>
                 <span id="ws-doc-domain" class="doc-chip chip-soft">Education &amp; Jobs</span>
                 <span id="ws-doc-lang" class="doc-chip chip-outline">EN</span>
-                <span class="doc-chip chip-emerald" data-i18n="ws_complete_badge">Complete Full Text</span>
+                <span id="ws-doc-cite-std" class="doc-chip chip-emerald" data-i18n="ws_complete_badge">Complete Full Text</span>
               </div>
               <h2 id="ws-doc-title" class="ws-doc-title">Loading report…</h2>
+              <p id="ws-doc-subtitle" class="ws-doc-subtitle" hidden></p>
               <div class="ws-prompt-box">
-                <span class="ws-prompt-label" data-i18n="ws_prompt_label">DRB1 Research Prompt</span>
+                <span id="ws-prompt-label" class="ws-prompt-label" data-i18n="ws_prompt_label">DRB1 Research Prompt</span>
                 <p id="ws-doc-prompt"></p>
               </div>
               <div id="ws-doc-body" class="ws-doc-body"></div>
@@ -197,6 +204,7 @@
                   <p class="cite-card-title" id="ins-cite-title">Click any [n] citation pill in the report</p>
                   <p class="cite-card-host" id="ins-cite-host">—</p>
                   <a id="ins-cite-url" class="cite-card-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="ws_verify_source">Verify Original Source ↗</a>
+                  <span id="ins-cite-badge-note" class="cite-card-badge" hidden></span>
                 </div>
                 <div class="cite-jump-row">
                   <input id="ins-cite-jump" type="number" min="1" placeholder="Jump #…" data-i18n-placeholder="ws_cite_jump_ph" aria-label="Jump to citation number" />
@@ -215,17 +223,17 @@
 
         <!-- 4-Metric Verified Strip -->
         <div class="hero-stats-ribbon">
-          <div class="ribbon-card">
-            <div class="ribbon-num" id="stat-completion">100 / 100</div>
-            <div class="ribbon-label" data-i18n="stat_completion">DRB1 Completion (50 EN + 50 ZH)</div>
+          <div class="ribbon-card ribbon-card-accent">
+            <div class="ribbon-num" id="stat-score">56.79</div>
+            <div class="ribbon-label" data-i18n="stat_score">DRB1 Official #2 · #1 Open-Source</div>
           </div>
           <div class="ribbon-card">
             <div class="ribbon-num" id="stat-sources">183.1</div>
-            <div class="ribbon-label" data-i18n="stat_sources">Mean Unique Sources / Report</div>
+            <div class="ribbon-label" data-i18n="stat_sources">DRB1 Mean Sources · 360.9 Cards</div>
           </div>
           <div class="ribbon-card">
-            <div class="ribbon-num" id="stat-cards">360.9</div>
-            <div class="ribbon-label" data-i18n="stat_cards">Mean Evidence Cards / Report</div>
+            <div class="ribbon-num" id="stat-edu">670k+</div>
+            <div class="ribbon-label" data-i18n="stat_edu">Edu Papers DB · 89 Core Journals</div>
           </div>
           <div class="ribbon-card">
             <div class="ribbon-num" id="stat-grounding">100%</div>
@@ -235,13 +243,13 @@
       </div>
     </section>
 
-    <!-- Section 2: Bespoke 3-Column Vector SVG Architecture Overview -->
+    <!-- Section 2: Bespoke 3-Phase Vector SVG Architecture Overview -->
     <section id="architecture" class="section arch-section">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title" data-i18n="arch_title">End-to-End Evidence-Grounded Architecture</h2>
           <p class="section-subtitle" data-i18n="arch_subtitle">
-            InnoResearcher decouples scout-first planning, multi-round evidence card harvesting with BM25 section routing, and sequential rolling-manuscript synthesis guarded by a citation-preserving diff-patch editor.
+            InnoResearcher decouples scout-first planning, multi-round evidence card harvesting across open-web &amp; vertical academic channels with BM25 section routing, and sequential rolling-manuscript synthesis guarded by a citation-preserving diff-patch editor.
           </p>
         </div>
 
@@ -257,12 +265,12 @@
             </button>
           </div>
           <button type="button" id="arch-img-trigger" class="arch-img-trigger" aria-label="Expand architecture diagram">
-            <img id="arch-diagram-img" src="assets/architecture-en.svg" alt="InnoResearcher 3-Stage Architecture Diagram" class="arch-diagram-img" />
+            <img id="arch-diagram-img" src="assets/architecture-en.svg" alt="InnoResearcher 5-Stage Evidence-Grounded Architecture Diagram" class="arch-diagram-img" />
           </button>
         </div>
 
         <p class="arch-caption" data-i18n="arch_caption">
-          Adaptive Framing · Multi-Round Acquisition · BM25 Evidence Routing · Sequential Rolling Synthesis · Citation-Preserving Diff-Patch
+          Adaptive Framing · Multi-Channel Acquisition (Web + PDF + Academic DBs) · BM25 Evidence Routing · Sequential Rolling Synthesis · Citation-Preserving Diff-Patch
         </p>
 
         <!-- 3 Summary Cards Underneath -->
@@ -271,7 +279,7 @@
             <span class="tag-pill" data-i18n="sum1_tag">Evidence Grounding</span>
             <h3 data-i18n="sum1_title">Built on Registered Sources</h3>
             <p data-i18n="sum1_desc">
-              Every factual assertion and comparison table is anchored to registered primary documents fetched during execution, preventing hallucinated URLs or orphaned citation indices.
+              Every factual assertion and comparison table is anchored to registered primary web documents or full-text peer-reviewed papers fetched during execution, preventing hallucinated URLs or orphaned citation indices.
             </p>
           </div>
           <div class="summary-card">
@@ -282,17 +290,17 @@
             </p>
           </div>
           <div class="summary-card">
-            <span class="tag-pill" data-i18n="sum3_tag">Backbone Efficiency</span>
-            <h3 data-i18n="sum3_title">High Density on Flash Models</h3>
+            <span class="tag-pill" data-i18n="sum3_tag">Backbone &amp; Extensibility</span>
+            <h3 data-i18n="sum3_title">#1 Open-Source on Flash + Pluggable DBs</h3>
             <p data-i18n="sum3_desc">
-              Engineered on DeepSeek-V4.1-Flash to deliver an average of 183.1 unique sources and 360.9 evidence cards per task across all 22 DRB1 domains without frontier-model cost bloat.
+              Delivers 56.79 (#2 Overall, #1 Open-Source) on DeepSeek-V4.1-Flash across 22 DRB1 domains, and plugs directly into vertical knowledge corpora such as our 670,000+ Chinese education papers database.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Core Capabilities + Dark Data Showcase -->
+    <!-- Section 3: Official DRB1 Leaderboard & Core Capabilities -->
     <section id="capabilities" class="section caps-section">
       <div class="container">
         <div class="caps-grid">
@@ -300,10 +308,10 @@
           <div class="caps-left">
             <h2 class="caps-heading">
               <span>InnoResearcher</span>
-              <span class="caps-heading-sub" data-i18n="caps_title_sub">Engineered for Verifiable Research Depth</span>
+              <span class="caps-heading-sub" data-i18n="caps_title_sub">Ranked #1 Open-Source &amp; #2 Overall on DRB1</span>
             </h2>
             <p class="caps-intro" data-i18n="caps_intro">
-              Developed at the Shanghai Institute of AI for Education (iAIE, ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—achieving 100/100 clean completion on DeepResearch Bench (DRB1).
+              Developed at the Shanghai Institute of AI for Education (iAIE, ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—reaching 56.79 on DeepResearch Bench (GPT-5.5), outperforming proprietary Cellcog Max (56.72) and open-source EvoCrew (56.32) while sitting just 0.03 behind closed-source #1.
             </p>
 
             <div class="pillar-stack">
@@ -316,7 +324,7 @@
                 </div>
                 <div>
                   <h3 data-i18n="pil1_title">Strict Whitelist Citation Traceability</h3>
-                  <p data-i18n="pil1_desc">18,308 total reference entries verified across 100 tasks with zero internal-ID leaks, zero inline URL clutter, and a 0.9999 mean structural grounding score.</p>
+                  <p data-i18n="pil1_desc">18,308 DRB1 reference entries plus 357 peer-reviewed Edu DB references (1,623 inline markers) verified with zero internal-ID leaks, zero inline URL clutter, and 0.9999–1.000 structural grounding precision.</p>
                 </div>
               </div>
 
@@ -328,8 +336,8 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 data-i18n="pil2_title">Deep Multi-Source Acquisition</h3>
-                  <p data-i18n="pil2_desc">From 69 up to 369 unique verified sources per report (median 180), backed by 162–738 structured evidence cards spanning academic papers, policy reports, and live web data.</p>
+                  <h3 data-i18n="pil2_title">Pluggable Web &amp; Vertical Academic Retrieval</h3>
+                  <p data-i18n="pil2_desc">Ships with 13 open retrieval adapters (69–369 verified sources per DRB1 report, median 180) and extends via custom adapters to vertical corpora like the 670k+ Chinese Education Papers DB with full-text Markdown and GB/T 7714 citations.</p>
                 </div>
               </div>
 
@@ -341,8 +349,8 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 data-i18n="pil3_title">Quantitative Tables &amp; Analytical Rigor</h3>
-                  <p data-i18n="pil3_desc">Prioritizes structured multi-dimensional comparison tables, explicit statistical boundaries, and cross-source reconciliation over generic bullet summaries.</p>
+                  <h3 data-i18n="pil3_title">Quantitative Tables &amp; Instruction Precision</h3>
+                  <p data-i18n="pil3_desc">Leads the DRB1 Top 4 in Instruction Following (56.59) by pairing structured multi-dimensional comparison tables, explicit statistical boundaries, and cross-source reconciliation with disciplined scope adherence.</p>
                 </div>
               </div>
 
@@ -354,8 +362,8 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 data-i18n="pil4_title">Balanced Bilingual Coverage (22 Domains)</h3>
-                  <p data-i18n="pil4_desc">Equally engineered for 50 English and 50 Chinese PhD-level tasks across Education, Science &amp; Tech, Finance, Law, History, Software, and Health.</p>
+                  <h3 data-i18n="pil4_title">Bilingual Generalization + Full-Continuum Education</h3>
+                  <p data-i18n="pil4_desc">100/100 completion across 22 DRB1 domains (50 EN + 50 ZH) alongside 3 deep empirical reports spanning China's Higher, Vocational, and K-12 Education fusing domestic CSSCI/core journals with international meta-analyses.</p>
                 </div>
               </div>
             </div>
@@ -363,14 +371,14 @@
 
           <!-- Right Column: Two High-Contrast Dark Indigo Data Cards -->
           <div class="caps-right">
-            <!-- Dark Card 1: Official DRB1 GPT-5.5 Status / Score Chart Slot -->
+            <!-- Dark Card 1: Official DRB1 GPT-5.5 Verified Scores + Top-4 Leaderboard -->
             <div class="dark-card">
               <div class="dark-card-head">
                 <div>
-                  <div class="dark-eyebrow" data-i18n="dc1_eyebrow">DeepResearch Bench (DRB1 · GPT-5.5)</div>
-                  <h3 class="dark-title" data-i18n="dc1_title">Official Leaderboard Verification</h3>
+                  <div class="dark-eyebrow" data-i18n="dc1_eyebrow">DeepResearch Bench (DRB1 · GPT-5.5 RACE)</div>
+                  <h3 class="dark-title" data-i18n="dc1_title">Official Leaderboard Results</h3>
                 </div>
-                <span id="official-status-pill" class="status-pill status-pending" data-i18n="dc1_status_pending">Verification In Progress</span>
+                <span id="official-status-pill" class="status-pill status-verified" data-i18n="dc1_status_verified">Official #2 · #1 Open-Source</span>
               </div>
               <div id="official-score-panel" class="dark-card-body"></div>
               <div class="dark-card-foot" id="official-score-foot"></div>
@@ -380,7 +388,7 @@
             <div class="dark-card">
               <div class="dark-card-head">
                 <div>
-                  <div class="dark-eyebrow" data-i18n="dc2_eyebrow">100-Task Verified Telemetry</div>
+                  <div class="dark-eyebrow" data-i18n="dc2_eyebrow">100-Task DRB1 Verified Telemetry</div>
                   <h3 class="dark-title" data-i18n="dc2_title">Evidence &amp; Source Depth by Domain</h3>
                 </div>
                 <button type="button" id="toggle-domains-btn" class="dark-toggle-btn" data-i18n="dc2_show_all">Show all 22</button>
@@ -396,13 +404,53 @@
       </div>
     </section>
 
-    <!-- Section 4: Searchable 100-Task DRB1 Corpus Explorer -->
+    <!-- Section 4: Vertical Academic Showcase — 670k+ Chinese Education Papers Corpus -->
+    <section id="edu-showcase" class="section edu-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag-pill tag-pill-emerald" data-i18n="edu_tag">Vertical Academic Grounding · 670,000+ Papers DB</span>
+          <h2 class="section-title" data-i18n="edu_title">Education Academic Papers Corpus Showcase</h2>
+          <p class="section-subtitle" data-i18n="edu_subtitle">
+            Demonstrating InnoResearcher's pluggable retrieval architecture in vertical domain research: connecting a 670,000+ Chinese peer-reviewed education journal corpus (full-text Markdown + GB/T 7714 bibliography) with cross-lingual Semantic Scholar fusion across Higher, Vocational, and K-12 Education.
+          </p>
+        </div>
+
+        <!-- 4 Verified Vertical Telemetry Strip -->
+        <div class="edu-kpi-strip">
+          <div class="edu-kpi-box">
+            <strong id="edu-kpi-corpus">670,000+</strong>
+            <span data-i18n="edu_kpi_1">Indexed Chinese Education Papers</span>
+          </div>
+          <div class="edu-kpi-box">
+            <strong id="edu-kpi-cited">357</strong>
+            <span data-i18n="edu_kpi_2">Cited Peer-Reviewed Papers (292 CN + 65 Int'l)</span>
+          </div>
+          <div class="edu-kpi-box">
+            <strong id="edu-kpi-journals">89</strong>
+            <span data-i18n="edu_kpi_3">Unique Chinese Education Journals Cited</span>
+          </div>
+          <div class="edu-kpi-box">
+            <strong id="edu-kpi-precision">1.000</strong>
+            <span data-i18n="edu_kpi_4">Structural Citation Precision · 1,623 Markers</span>
+          </div>
+        </div>
+
+        <!-- 3 Live Report Cards (hydrated dynamically from metrics.json) -->
+        <div id="edu-cards-grid" class="edu-cards-grid"></div>
+
+        <p class="edu-adapter-note" data-i18n="edu_adapter_note">
+          Note: The public Apache-2.0 repository ships with 13 open/keyless retrieval adapters ready to run out-of-the-box; the 670,000+ Chinese education papers channel (`edu_paper`) is an institutional research adapter developed at iAIE, ECNU, illustrating how proprietary vertical knowledge bases plug cleanly into the same 5-stage synthesis engine.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 5: Searchable 103-Report Corpus Explorer (100 DRB1 + 3 Edu Paper DB) -->
     <section id="reports" class="section reports-section">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title" data-i18n="rep_title">All 100 DRB1 Reports, Open for Inspection</h2>
+          <h2 class="section-title" data-i18n="rep_title">All 103 Open Reports, Ready for Inspection</h2>
           <p class="section-subtitle" data-i18n="rep_subtitle">
-            Browse every generated English and Chinese research report directly on GitHub or inspect the exact JSONL artifact submitted to DeepResearch Bench.
+            Browse all 100 DeepResearch Bench (DRB1) English &amp; Chinese reports plus 3 vertical reports grounded in the 670,000+ Chinese education papers corpus—directly in the interactive workspace or as raw Markdown on GitHub.
           </p>
         </div>
 
@@ -417,21 +465,22 @@
             </div>
 
             <div class="toolbar-controls">
-              <div class="seg-tabs" role="group" aria-label="Filter reports by language">
-                <button type="button" class="seg-tab active" data-cat-lang="all" data-i18n="rep_tab_all">All (100)</button>
-                <button type="button" class="seg-tab" data-cat-lang="en">EN (50)</button>
-                <button type="button" class="seg-tab" data-cat-lang="zh">中文 (50)</button>
+              <div class="seg-tabs" role="group" aria-label="Filter reports by collection or language">
+                <button type="button" class="seg-tab active" data-cat-lang="all" data-i18n="rep_tab_all">All (103)</button>
+                <button type="button" class="seg-tab seg-tab-edu" data-cat-lang="edu_db" data-i18n="rep_tab_edu">Edu DB (3)</button>
+                <button type="button" class="seg-tab" data-cat-lang="en">DRB1 EN (50)</button>
+                <button type="button" class="seg-tab" data-cat-lang="zh">DRB1 中文 (50)</button>
               </div>
               <select id="catalog-domain" class="domain-select" aria-label="Filter by domain">
-                <option value="all" data-i18n="rep_all_domains">All 22 Domains</option>
+                <option value="all" data-i18n="rep_all_domains">All Domains</option>
               </select>
             </div>
           </div>
 
           <div class="explorer-count-bar">
-            <span id="catalog-count">Showing 100 of 100 reports</span>
+            <span id="catalog-count">Showing 103 of 103 reports</span>
             <a class="jsonl-chip" href="https://github.com/SawyerCooper/InnoResearcher/blob/main/data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="rep_jsonl_link">Download / View Official JSONL (17.5 MB) ↗</span>
+              <span data-i18n="rep_jsonl_link">Download / View Official DRB1 JSONL (17.5 MB) ↗</span>
             </a>
           </div>
 
@@ -440,7 +489,7 @@
               <thead>
                 <tr>
                   <th data-i18n="th_id">ID</th>
-                  <th data-i18n="th_lang">Lang</th>
+                  <th data-i18n="th_lang">Track</th>
                   <th data-i18n="th_domain">Domain</th>
                   <th data-i18n="th_title">Generated Report Title</th>
                   <th class="num" data-i18n="th_sources">Sources</th>
@@ -455,7 +504,7 @@
       </div>
     </section>
 
-    <!-- Section 5: 启创·InnoSpark Ecosystem & Submission Metadata -->
+    <!-- Section 6: 启创·InnoSpark Ecosystem & Submission Metadata -->
     <section id="ecosystem" class="section eco-section">
       <div class="container">
         <div class="eco-banner">
@@ -486,7 +535,7 @@
             <div class="eco-card eco-card-active">
               <span class="eco-role" data-i18n="eco_c4_role">Deep Research Agent</span>
               <strong>InnoResearcher</strong>
-              <p data-i18n="eco_c4_desc">Autonomous evidence-grounded long-form research synthesis across 22 academic &amp; applied domains.</p>
+              <p data-i18n="eco_c4_desc">#1 Open-Source on DRB1 (56.79) &amp; extensible to 670k+ education academic papers with GB/T 7714 traceability.</p>
             </div>
           </div>
         </div>
@@ -494,22 +543,29 @@
         <!-- Submission Metadata & BibTeX -->
         <div class="meta-grid">
           <div class="meta-card">
-            <h3 data-i18n="meta_title">Benchmark Submission Profile</h3>
+            <h3 data-i18n="meta_title">Benchmark &amp; Release Profile</h3>
             <dl class="meta-dl">
               <div>
                 <dt data-i18n="meta_k1">System Name</dt>
                 <dd>InnoResearcher (DeepSeek-V4.1-Flash)</dd>
               </div>
               <div>
+                <dt data-i18n="meta_k_rank">Official DRB1 Score</dt>
+                <dd>
+                  <strong data-i18n="meta_v_rank">#2 Overall (56.79) · #1 Open-Source (Apache-2.0)</strong>
+                  · <a href="https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard" target="_blank" rel="noopener noreferrer" data-i18n="meta_lb_link">HF Leaderboard ↗</a>
+                </dd>
+              </div>
+              <div>
                 <dt data-i18n="meta_k2">Institution</dt>
                 <dd data-i18n="meta_v2">Shanghai Institute of AI for Education (iAIE), East China Normal University</dd>
               </div>
               <div>
-                <dt data-i18n="meta_k3">License / Code Status</dt>
-                <dd data-i18n="meta_v3">Open-Source (Apache-2.0 License; Code + 100 DRB1 Reports)</dd>
+                <dt data-i18n="meta_k3">License &amp; Releases</dt>
+                <dd data-i18n="meta_v3">Apache-2.0 Open-Source Engine + 100 DRB1 Reports + 3 Edu Paper DB (670k+) Reports</dd>
               </div>
               <div>
-                <dt data-i18n="meta_k4">Submission Artifact</dt>
+                <dt data-i18n="meta_k4">DRB1 Submission</dt>
                 <dd><a href="https://github.com/SawyerCooper/InnoResearcher/blob/main/data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl" target="_blank" rel="noopener noreferrer">data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl</a></dd>
               </div>
             </dl>
@@ -543,6 +599,7 @@
       </div>
       <div class="footer-links">
         <a href="https://github.com/SawyerCooper/InnoResearcher" target="_blank" rel="noopener noreferrer" data-i18n="footer_repo">GitHub Repository</a>
+        <a href="https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard" target="_blank" rel="noopener noreferrer" data-i18n="footer_lb">DRB1 Leaderboard</a>
         <a href="https://github.com/SawyerCooper/InnoResearcher/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_contact">Contact / Issues</a>
         <a href="https://innospark.cn/" target="_blank" rel="noopener noreferrer" data-i18n="footer_innospark">启创·InnoSpark</a>
         <a href="https://github.com/Ayanami0730/deep_research_bench" target="_blank" rel="noopener noreferrer">DeepResearch Bench</a>

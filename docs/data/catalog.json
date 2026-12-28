@@ -1,5 +1,59 @@
 [
   {
+    "id": "edu_01",
+    "collection": "edu_db",
+    "lang": "zh",
+    "topic": "Higher Education (Edu DB)",
+    "topic_zh": "高等教育 · 67万论文库",
+    "title": "人工智能与大语言模型赋能中国高等教育数字化转型：教学范式、评价改革、伦理治理与教师胜任力（2021—2025）",
+    "title_en": "AI & LLMs in China's Higher Education Digital Transformation (2021–2025): Pedagogical Paradigms, Assessment Reform, Ethical Governance & Faculty Competence",
+    "prompt": "请撰写一份关于“人工智能与大语言模型赋能中国高等教育数字化转型”的深度研究报告，系统梳理2021—2025年国内核心教育学术研究与典型高校实践：包括教学范式与评价体系变革、可信教育人工智能与伦理治理风险、教师数智教学胜任力建设、以及主要挑战与未来演进路径。请提供多维度对比表格，并注重引用中国权威教育学期刊论文与实证数据。",
+    "prompt_en": "Synthesize 2021–2025 Chinese core educational research and university practices on AI & LLM-enabled digital transformation in higher education—covering pedagogical and assessment shifts, trustworthy AI ethics governance, faculty digital-intelligent competence, key challenges, and future pathways with multi-dimensional comparison tables and peer-reviewed empirical citations.",
+    "unique_sources": 93,
+    "cn_journal_sources": 93,
+    "intl_sources": 0,
+    "evidence_cards": 152,
+    "body_chars": 51914,
+    "report_path": "reports/edu/edu_01.md",
+    "curated": true
+  },
+  {
+    "id": "edu_02",
+    "collection": "edu_db",
+    "lang": "zh",
+    "topic": "Vocational Education (Edu DB)",
+    "topic_zh": "职业教育 · 67万论文库",
+    "title": "中国职业教育数字化转型与产教融合（2021—2025）：四大主题现状、机制性瓶颈与分阶段推进路线",
+    "title_en": "Digital Transformation & Industry-Education Integration in China's Vocational Education (2021–2025): Status, Bottlenecks & Phased Roadmap",
+    "prompt": "请深入研究“中国职业教育数字化转型与产教融合发展现状、核心瓶颈与对策建议”，重点分析近五年（2021—2025）高职与中职院校在数字基础设施、虚拟仿真实训基地、专业教学标准与“双师型”教师数字素养方面的学术研究发现与实践案例，并结合国内外经验提出可落地的阶段性推进路线。",
+    "prompt_en": "Conduct an in-depth study of digital transformation and industry-education integration in China's vocational colleges (2021–2025), examining digital infrastructure, virtual simulation training bases, 758 national teaching standards, and dual-qualified faculty digital literacy, alongside international benchmarks and a phased implementation roadmap.",
+    "unique_sources": 89,
+    "cn_journal_sources": 80,
+    "intl_sources": 9,
+    "evidence_cards": 174,
+    "body_chars": 65634,
+    "report_path": "reports/edu/edu_02.md",
+    "curated": true
+  },
+  {
+    "id": "edu_03",
+    "collection": "edu_db",
+    "lang": "zh",
+    "topic": "K-12 Education (Edu DB)",
+    "topic_zh": "基础教育 · 67万论文库",
+    "title": "基础教育阶段人工智能自适应学习与精准教学：实证效果、应用边界与减负提质机制",
+    "title_en": "AI Adaptive Learning & Precision Teaching in K-12 Education: Empirical Effects, Application Boundaries & Burden-Reduction Mechanisms",
+    "prompt": "请围绕“基础教育阶段人工智能自适应学习与精准教学的实证效果、应用边界与减负提质机制”撰写一份系统研究报告。分析智能辅导系统与学习分析技术在中小学课堂教学、作业分层设计及个性化学习支持中的真实成效与潜在风险（如认知依赖、算法偏见与城乡数字鸿沟），并对比不同技术路径的适用场景。",
+    "prompt_en": "Systematically evaluate the empirical effects, application boundaries, and burden-reduction mechanisms of AI adaptive learning and precision teaching in K-12 schools—comparing ITS, learning analytics dashboards, and LLM tutors across classroom diagnosis, tiered homework, cognitive dependency, algorithmic bias, and urban-rural divides.",
+    "unique_sources": 175,
+    "cn_journal_sources": 119,
+    "intl_sources": 56,
+    "evidence_cards": 325,
+    "body_chars": 55751,
+    "report_path": "reports/edu/edu_03.md",
+    "curated": true
+  },
+  {
     "id": 1,
     "lang": "zh",
     "topic": "Finance & Business",
@@ -10,7 +64,8 @@
     "evidence_cards": 378,
     "body_chars": 57665,
     "report_path": "reports/zh/001.md",
-    "curated": true
+    "curated": true,
+    "collection": "drb1"
   },
   {
     "id": 2,
@@ -23,7 +78,8 @@
     "evidence_cards": 507,
     "body_chars": 49198,
     "report_path": "reports/zh/002.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 3,
@@ -36,7 +92,8 @@
     "evidence_cards": 325,
     "body_chars": 66436,
     "report_path": "reports/zh/003.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 4,
@@ -49,7 +106,8 @@
     "evidence_cards": 303,
     "body_chars": 36506,
     "report_path": "reports/zh/004.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 5,
@@ -62,7 +120,8 @@
     "evidence_cards": 412,
     "body_chars": 59798,
     "report_path": "reports/zh/005.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 6,
@@ -75,7 +134,8 @@
     "evidence_cards": 563,
     "body_chars": 82996,
     "report_path": "reports/zh/006.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 7,
@@ -88,7 +148,8 @@
     "evidence_cards": 396,
     "body_chars": 39471,
     "report_path": "reports/zh/007.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 8,
@@ -101,7 +162,8 @@
     "evidence_cards": 481,
     "body_chars": 49899,
     "report_path": "reports/zh/008.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 9,
@@ -114,7 +176,8 @@
     "evidence_cards": 191,
     "body_chars": 47211,
     "report_path": "reports/zh/009.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 10,
@@ -127,7 +190,8 @@
     "evidence_cards": 440,
     "body_chars": 69802,
     "report_path": "reports/zh/010.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 11,
@@ -140,7 +204,8 @@
     "evidence_cards": 495,
     "body_chars": 56703,
     "report_path": "reports/zh/011.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 12,
@@ -153,7 +218,8 @@
     "evidence_cards": 460,
     "body_chars": 52530,
     "report_path": "reports/zh/012.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 13,
@@ -166,7 +232,8 @@
     "evidence_cards": 345,
     "body_chars": 50244,
     "report_path": "reports/zh/013.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 14,
@@ -179,7 +246,8 @@
     "evidence_cards": 738,
     "body_chars": 62100,
     "report_path": "reports/zh/014.md",
-    "curated": true
+    "curated": true,
+    "collection": "drb1"
   },
   {
     "id": 15,
@@ -192,7 +260,8 @@
     "evidence_cards": 283,
     "body_chars": 71106,
     "report_path": "reports/zh/015.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 16,
@@ -205,7 +274,8 @@
     "evidence_cards": 474,
     "body_chars": 79415,
     "report_path": "reports/zh/016.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 17,
@@ -218,7 +288,8 @@
     "evidence_cards": 406,
     "body_chars": 43917,
     "report_path": "reports/zh/017.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 18,
@@ -231,7 +302,8 @@
     "evidence_cards": 239,
     "body_chars": 36081,
     "report_path": "reports/zh/018.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 19,
@@ -244,7 +316,8 @@
     "evidence_cards": 302,
     "body_chars": 67490,
     "report_path": "reports/zh/019.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 20,
@@ -257,7 +330,8 @@
     "evidence_cards": 208,
     "body_chars": 65637,
     "report_path": "reports/zh/020.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 21,
@@ -270,7 +344,8 @@
     "evidence_cards": 433,
     "body_chars": 64263,
     "report_path": "reports/zh/021.md",
-    "curated": true
+    "curated": true,
+    "collection": "drb1"
   },
   {
     "id": 22,
@@ -283,7 +358,8 @@
     "evidence_cards": 166,
     "body_chars": 45188,
     "report_path": "reports/zh/022.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 23,
@@ -296,7 +372,8 @@
     "evidence_cards": 343,
     "body_chars": 40836,
     "report_path": "reports/zh/023.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 24,
@@ -309,7 +386,8 @@
     "evidence_cards": 508,
     "body_chars": 61501,
     "report_path": "reports/zh/024.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 25,
@@ -322,7 +400,8 @@
     "evidence_cards": 343,
     "body_chars": 57766,
     "report_path": "reports/zh/025.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 26,
@@ -335,7 +414,8 @@
     "evidence_cards": 376,
     "body_chars": 70404,
     "report_path": "reports/zh/026.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 27,
@@ -348,7 +428,8 @@
     "evidence_cards": 412,
     "body_chars": 50159,
     "report_path": "reports/zh/027.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 28,
@@ -361,7 +442,8 @@
     "evidence_cards": 431,
     "body_chars": 51042,
     "report_path": "reports/zh/028.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 29,
@@ -374,7 +456,8 @@
     "evidence_cards": 551,
     "body_chars": 57645,
     "report_path": "reports/zh/029.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 30,
@@ -387,7 +470,8 @@
     "evidence_cards": 347,
     "body_chars": 63953,
     "report_path": "reports/zh/030.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 31,
@@ -400,7 +484,8 @@
     "evidence_cards": 291,
     "body_chars": 52004,
     "report_path": "reports/zh/031.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 32,
@@ -413,7 +498,8 @@
     "evidence_cards": 357,
     "body_chars": 56985,
     "report_path": "reports/zh/032.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 33,
@@ -426,7 +512,8 @@
     "evidence_cards": 372,
     "body_chars": 49052,
     "report_path": "reports/zh/033.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 34,
@@ -439,7 +526,8 @@
     "evidence_cards": 359,
     "body_chars": 44781,
     "report_path": "reports/zh/034.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 35,
@@ -452,7 +540,8 @@
     "evidence_cards": 287,
     "body_chars": 50100,
     "report_path": "reports/zh/035.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 36,
@@ -465,7 +554,8 @@
     "evidence_cards": 346,
     "body_chars": 51432,
     "report_path": "reports/zh/036.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 37,
@@ -478,7 +568,8 @@
     "evidence_cards": 375,
     "body_chars": 60218,
     "report_path": "reports/zh/037.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 38,
@@ -491,7 +582,8 @@
     "evidence_cards": 254,
     "body_chars": 48244,
     "report_path": "reports/zh/038.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 39,
@@ -504,7 +596,8 @@
     "evidence_cards": 341,
     "body_chars": 56548,
     "report_path": "reports/zh/039.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 40,
@@ -517,7 +610,8 @@
     "evidence_cards": 356,
     "body_chars": 36064,
     "report_path": "reports/zh/040.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 41,
@@ -530,7 +624,8 @@
     "evidence_cards": 265,
     "body_chars": 36500,
     "report_path": "reports/zh/041.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 42,
@@ -543,7 +638,8 @@
     "evidence_cards": 178,
     "body_chars": 33121,
     "report_path": "reports/zh/042.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 43,
@@ -556,7 +652,8 @@
     "evidence_cards": 372,
     "body_chars": 56601,
     "report_path": "reports/zh/043.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 44,
@@ -569,7 +666,8 @@
     "evidence_cards": 343,
     "body_chars": 44704,
     "report_path": "reports/zh/044.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 45,
@@ -582,7 +680,8 @@
     "evidence_cards": 322,
     "body_chars": 50006,
     "report_path": "reports/zh/045.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 46,
@@ -595,7 +694,8 @@
     "evidence_cards": 359,
     "body_chars": 61798,
     "report_path": "reports/zh/046.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 47,
@@ -608,7 +708,8 @@
     "evidence_cards": 329,
     "body_chars": 48783,
     "report_path": "reports/zh/047.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 48,
@@ -621,7 +722,8 @@
     "evidence_cards": 345,
     "body_chars": 45550,
     "report_path": "reports/zh/048.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 49,
@@ -634,7 +736,8 @@
     "evidence_cards": 454,
     "body_chars": 57403,
     "report_path": "reports/zh/049.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 50,
@@ -647,7 +750,8 @@
     "evidence_cards": 284,
     "body_chars": 45783,
     "report_path": "reports/zh/050.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 51,
@@ -660,7 +764,8 @@
     "evidence_cards": 359,
     "body_chars": 121009,
     "report_path": "reports/en/051.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 52,
@@ -673,7 +778,8 @@
     "evidence_cards": 363,
     "body_chars": 147616,
     "report_path": "reports/en/052.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 53,
@@ -686,7 +792,8 @@
     "evidence_cards": 409,
     "body_chars": 150342,
     "report_path": "reports/en/053.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 54,
@@ -699,7 +806,8 @@
     "evidence_cards": 287,
     "body_chars": 166449,
     "report_path": "reports/en/054.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 55,
@@ -712,7 +820,8 @@
     "evidence_cards": 338,
     "body_chars": 198230,
     "report_path": "reports/en/055.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 56,
@@ -725,7 +834,8 @@
     "evidence_cards": 162,
     "body_chars": 73128,
     "report_path": "reports/en/056.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 57,
@@ -738,7 +848,8 @@
     "evidence_cards": 413,
     "body_chars": 161580,
     "report_path": "reports/en/057.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 58,
@@ -751,7 +862,8 @@
     "evidence_cards": 273,
     "body_chars": 117279,
     "report_path": "reports/en/058.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 59,
@@ -764,7 +876,8 @@
     "evidence_cards": 251,
     "body_chars": 137865,
     "report_path": "reports/en/059.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 60,
@@ -777,7 +890,8 @@
     "evidence_cards": 358,
     "body_chars": 208522,
     "report_path": "reports/en/060.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 61,
@@ -790,7 +904,8 @@
     "evidence_cards": 385,
     "body_chars": 164590,
     "report_path": "reports/en/061.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 62,
@@ -803,7 +918,8 @@
     "evidence_cards": 525,
     "body_chars": 166629,
     "report_path": "reports/en/062.md",
-    "curated": true
+    "curated": true,
+    "collection": "drb1"
   },
   {
     "id": 63,
@@ -816,7 +932,8 @@
     "evidence_cards": 340,
     "body_chars": 123891,
     "report_path": "reports/en/063.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 64,
@@ -829,7 +946,8 @@
     "evidence_cards": 377,
     "body_chars": 197504,
     "report_path": "reports/en/064.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 65,
@@ -842,7 +960,8 @@
     "evidence_cards": 511,
     "body_chars": 171519,
     "report_path": "reports/en/065.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 66,
@@ -855,7 +974,8 @@
     "evidence_cards": 262,
     "body_chars": 142490,
     "report_path": "reports/en/066.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 67,
@@ -868,7 +988,8 @@
     "evidence_cards": 388,
     "body_chars": 133158,
     "report_path": "reports/en/067.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 68,
@@ -881,7 +1002,8 @@
     "evidence_cards": 333,
     "body_chars": 145134,
     "report_path": "reports/en/068.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 69,
@@ -894,7 +1016,8 @@
     "evidence_cards": 228,
     "body_chars": 102572,
     "report_path": "reports/en/069.md",
-    "curated": true
+    "curated": true,
+    "collection": "drb1"
   },
   {
     "id": 70,
@@ -907,7 +1030,8 @@
     "evidence_cards": 346,
     "body_chars": 150582,
     "report_path": "reports/en/070.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 71,
@@ -920,7 +1044,8 @@
     "evidence_cards": 429,
     "body_chars": 205745,
     "report_path": "reports/en/071.md",
-    "curated": true
+    "curated": true,
+    "collection": "drb1"
   },
   {
     "id": 72,
@@ -933,7 +1058,8 @@
     "evidence_cards": 555,
     "body_chars": 161341,
     "report_path": "reports/en/072.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 73,
@@ -946,7 +1072,8 @@
     "evidence_cards": 261,
     "body_chars": 205887,
     "report_path": "reports/en/073.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 74,
@@ -959,7 +1086,8 @@
     "evidence_cards": 285,
     "body_chars": 182740,
     "report_path": "reports/en/074.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 75,
@@ -972,7 +1100,8 @@
     "evidence_cards": 466,
     "body_chars": 143663,
     "report_path": "reports/en/075.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 76,
@@ -985,7 +1114,8 @@
     "evidence_cards": 512,
     "body_chars": 136765,
     "report_path": "reports/en/076.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 77,
@@ -998,7 +1128,8 @@
     "evidence_cards": 363,
     "body_chars": 148335,
     "report_path": "reports/en/077.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 78,
@@ -1011,7 +1142,8 @@
     "evidence_cards": 345,
     "body_chars": 115722,
     "report_path": "reports/en/078.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 79,
@@ -1024,7 +1156,8 @@
     "evidence_cards": 361,
     "body_chars": 188435,
     "report_path": "reports/en/079.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 80,
@@ -1037,7 +1170,8 @@
     "evidence_cards": 340,
     "body_chars": 142932,
     "report_path": "reports/en/080.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 81,
@@ -1050,7 +1184,8 @@
     "evidence_cards": 356,
     "body_chars": 192398,
     "report_path": "reports/en/081.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 82,
@@ -1063,7 +1198,8 @@
     "evidence_cards": 347,
     "body_chars": 184155,
     "report_path": "reports/en/082.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 83,
@@ -1076,7 +1212,8 @@
     "evidence_cards": 491,
     "body_chars": 140157,
     "report_path": "reports/en/083.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 84,
@@ -1089,7 +1226,8 @@
     "evidence_cards": 314,
     "body_chars": 138083,
     "report_path": "reports/en/084.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 85,
@@ -1102,7 +1240,8 @@
     "evidence_cards": 332,
     "body_chars": 177641,
     "report_path": "reports/en/085.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 86,
@@ -1115,7 +1254,8 @@
     "evidence_cards": 333,
     "body_chars": 145980,
     "report_path": "reports/en/086.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 87,
@@ -1128,7 +1268,8 @@
     "evidence_cards": 423,
     "body_chars": 208608,
     "report_path": "reports/en/087.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 88,
@@ -1141,7 +1282,8 @@
     "evidence_cards": 241,
     "body_chars": 93151,
     "report_path": "reports/en/088.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 89,
@@ -1154,7 +1296,8 @@
     "evidence_cards": 349,
     "body_chars": 190608,
     "report_path": "reports/en/089.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 90,
@@ -1167,7 +1310,8 @@
     "evidence_cards": 341,
     "body_chars": 202443,
     "report_path": "reports/en/090.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 91,
@@ -1180,7 +1324,8 @@
     "evidence_cards": 301,
     "body_chars": 183330,
     "report_path": "reports/en/091.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 92,
@@ -1193,7 +1338,8 @@
     "evidence_cards": 390,
     "body_chars": 134497,
     "report_path": "reports/en/092.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 93,
@@ -1206,7 +1352,8 @@
     "evidence_cards": 390,
     "body_chars": 128372,
     "report_path": "reports/en/093.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 94,
@@ -1219,7 +1366,8 @@
     "evidence_cards": 372,
     "body_chars": 146732,
     "report_path": "reports/en/094.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 95,
@@ -1232,7 +1380,8 @@
     "evidence_cards": 271,
     "body_chars": 206992,
     "report_path": "reports/en/095.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 96,
@@ -1245,7 +1394,8 @@
     "evidence_cards": 321,
     "body_chars": 161167,
     "report_path": "reports/en/096.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 97,
@@ -1258,7 +1408,8 @@
     "evidence_cards": 311,
     "body_chars": 122881,
     "report_path": "reports/en/097.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 98,
@@ -1271,7 +1422,8 @@
     "evidence_cards": 389,
     "body_chars": 165146,
     "report_path": "reports/en/098.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 99,
@@ -1284,7 +1436,8 @@
     "evidence_cards": 258,
     "body_chars": 148787,
     "report_path": "reports/en/099.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   },
   {
     "id": 100,
@@ -1297,6 +1450,7 @@
     "evidence_cards": 292,
     "body_chars": 124274,
     "report_path": "reports/en/100.md",
-    "curated": false
+    "curated": false,
+    "collection": "drb1"
   }
 ]

@@ -1,5 +1,129 @@
 [
   {
+    "id": "edu_01",
+    "collection": "edu_db",
+    "lang": "zh",
+    "topic": "Higher Education (Edu DB)",
+    "topic_zh": "高等教育 · 67万论文库",
+    "title": "人工智能与大语言模型赋能中国高等教育数字化转型：教学范式、评价改革、伦理治理与教师胜任力（2021—2025）",
+    "title_en": "AI & LLMs in China's Higher Education Digital Transformation (2021–2025): Pedagogical Paradigms, Assessment Reform, Ethical Governance & Faculty Competence",
+    "prompt": "请撰写一份关于“人工智能与大语言模型赋能中国高等教育数字化转型”的深度研究报告，系统梳理2021—2025年国内核心教育学术研究与典型高校实践：包括教学范式与评价体系变革、可信教育人工智能与伦理治理风险、教师数智教学胜任力建设、以及主要挑战与未来演进路径。请提供多维度对比表格，并注重引用中国权威教育学期刊论文与实证数据。",
+    "prompt_en": "Synthesize 2021–2025 Chinese core educational research and university practices on AI & LLM-enabled digital transformation in higher education—covering pedagogical and assessment shifts, trustworthy AI ethics governance, faculty digital-intelligent competence, key challenges, and future pathways with multi-dimensional comparison tables and peer-reviewed empirical citations.",
+    "unique_sources": 93,
+    "cn_journal_sources": 93,
+    "intl_sources": 0,
+    "doi_sources": 44,
+    "unique_journals": 53,
+    "top_journals": [
+      "开放教育研究",
+      "中国电化教育",
+      "电化教育研究",
+      "中国高等教育",
+      "外语界"
+    ],
+    "evidence_cards": 152,
+    "inline_markers": 400,
+    "body_chars": 51914,
+    "table_rows": 57,
+    "total_references": 93,
+    "section_count": 8,
+    "outline": [
+      "执行摘要与阅读导航",
+      "政策脉络、研究图景与证据边界：2021—2025年中国高等教育数字化转型的阶段演进",
+      "教学范式与评价体系变革：从信息呈现到信息引导与人机协同评价",
+      "可信教育人工智能与伦理治理：风险分层、主体性争议与治理路径",
+      "高校教师数智教学胜任力：模型结构、实证短板与培养路径",
+      "典型高校AI赋能实践：院校举措、课程建设与平台落地",
+      "主要挑战与未来演进路径：证据支撑的瓶颈与可落地抓手",
+      "结论、证据边界与行动建议"
+    ],
+    "report_path": "reports/edu/edu_01.md",
+    "full_data_path": "data/full/edu_01.json"
+  },
+  {
+    "id": "edu_02",
+    "collection": "edu_db",
+    "lang": "zh",
+    "topic": "Vocational Education (Edu DB)",
+    "topic_zh": "职业教育 · 67万论文库",
+    "title": "中国职业教育数字化转型与产教融合（2021—2025）：四大主题现状、机制性瓶颈与分阶段推进路线",
+    "title_en": "Digital Transformation & Industry-Education Integration in China's Vocational Education (2021–2025): Status, Bottlenecks & Phased Roadmap",
+    "prompt": "请深入研究“中国职业教育数字化转型与产教融合发展现状、核心瓶颈与对策建议”，重点分析近五年（2021—2025）高职与中职院校在数字基础设施、虚拟仿真实训基地、专业教学标准与“双师型”教师数字素养方面的学术研究发现与实践案例，并结合国内外经验提出可落地的阶段性推进路线。",
+    "prompt_en": "Conduct an in-depth study of digital transformation and industry-education integration in China's vocational colleges (2021–2025), examining digital infrastructure, virtual simulation training bases, 758 national teaching standards, and dual-qualified faculty digital literacy, alongside international benchmarks and a phased implementation roadmap.",
+    "unique_sources": 89,
+    "cn_journal_sources": 80,
+    "intl_sources": 9,
+    "doi_sources": 18,
+    "unique_journals": 31,
+    "top_journals": [
+      "职业技术教育",
+      "中国职业技术教育",
+      "教育与职业",
+      "中国电化教育",
+      "比较教育研究"
+    ],
+    "evidence_cards": 174,
+    "inline_markers": 616,
+    "body_chars": 65634,
+    "table_rows": 43,
+    "total_references": 89,
+    "section_count": 9,
+    "outline": [
+      "执行摘要",
+      "政策演进与双主线互构：2021—2025 年职业教育数字化的制度坐标",
+      "数字基础设施与虚拟仿真实训基地：从设施覆盖到应用效能",
+      "专业教学标准与数字化课程资源：标准落地与资源应用的错位",
+      "“双师型”教师数字素养：标准、培育与评价的三重脱节",
+      "核心瓶颈的机制解释与瓶颈—对策映射",
+      "国际经验比较：德、英、澳、新与欧盟的做法及本土适配条件",
+      "分阶段推进路线：目标、任务、责任主体与衡量指标",
+      "结论与实施建议"
+    ],
+    "report_path": "reports/edu/edu_02.md",
+    "full_data_path": "data/full/edu_02.json"
+  },
+  {
+    "id": "edu_03",
+    "collection": "edu_db",
+    "lang": "zh",
+    "topic": "K-12 Education (Edu DB)",
+    "topic_zh": "基础教育 · 67万论文库",
+    "title": "基础教育阶段人工智能自适应学习与精准教学：实证效果、应用边界与减负提质机制",
+    "title_en": "AI Adaptive Learning & Precision Teaching in K-12 Education: Empirical Effects, Application Boundaries & Burden-Reduction Mechanisms",
+    "prompt": "请围绕“基础教育阶段人工智能自适应学习与精准教学的实证效果、应用边界与减负提质机制”撰写一份系统研究报告。分析智能辅导系统与学习分析技术在中小学课堂教学、作业分层设计及个性化学习支持中的真实成效与潜在风险（如认知依赖、算法偏见与城乡数字鸿沟），并对比不同技术路径的适用场景。",
+    "prompt_en": "Systematically evaluate the empirical effects, application boundaries, and burden-reduction mechanisms of AI adaptive learning and precision teaching in K-12 schools—comparing ITS, learning analytics dashboards, and LLM tutors across classroom diagnosis, tiered homework, cognitive dependency, algorithmic bias, and urban-rural divides.",
+    "unique_sources": 175,
+    "cn_journal_sources": 119,
+    "intl_sources": 56,
+    "doi_sources": 41,
+    "unique_journals": 47,
+    "top_journals": [
+      "现代教育技术",
+      "中国电化教育",
+      "教学与管理",
+      "电化教育研究",
+      "现代远程教育研究"
+    ],
+    "evidence_cards": 325,
+    "inline_markers": 607,
+    "body_chars": 55751,
+    "table_rows": 50,
+    "total_references": 175,
+    "section_count": 8,
+    "outline": [
+      "执行摘要",
+      "证据基础与总体效果：智能辅导与自适应学习在基础教育中的真实增益",
+      "课堂精准教学：从学情诊断到教学决策的反馈闭环",
+      "作业分层设计：减负与提质的两条机制链条及其边界条件",
+      "个性化学习支持：自适应路径推荐、学习者自主性与双向适应",
+      "应用边界与风险：认知依赖、算法偏见与城乡数字鸿沟",
+      "技术路径对照与适用场景：知识追踪/知识图谱、学习分析仪表盘与大模型生成式辅导",
+      "结论与建议"
+    ],
+    "report_path": "reports/edu/edu_03.md",
+    "full_data_path": "data/full/edu_03.json"
+  },
+  {
     "id": 71,
     "lang": "en",
     "topic": "Education & Jobs",
@@ -24,7 +148,8 @@
       "Conclusion and Implications for Educators"
     ],
     "report_path": "reports/en/071.md",
-    "full_data_path": "data/full/071.json"
+    "full_data_path": "data/full/071.json",
+    "collection": "drb1"
   },
   {
     "id": 21,
@@ -50,7 +175,8 @@
       "结论与决策启示"
     ],
     "report_path": "reports/zh/021.md",
-    "full_data_path": "data/full/021.json"
+    "full_data_path": "data/full/021.json",
+    "collection": "drb1"
   },
   {
     "id": 69,
@@ -75,7 +201,8 @@
       "Conclusion and Implications"
     ],
     "report_path": "reports/en/069.md",
-    "full_data_path": "data/full/069.json"
+    "full_data_path": "data/full/069.json",
+    "collection": "drb1"
   },
   {
     "id": 14,
@@ -100,7 +227,8 @@
       "结论与决策启示"
     ],
     "report_path": "reports/zh/014.md",
-    "full_data_path": "data/full/014.json"
+    "full_data_path": "data/full/014.json",
+    "collection": "drb1"
   },
   {
     "id": 62,
@@ -127,7 +255,8 @@
       "Conclusion and Implications"
     ],
     "report_path": "reports/en/062.md",
-    "full_data_path": "data/full/062.json"
+    "full_data_path": "data/full/062.json",
+    "collection": "drb1"
   },
   {
     "id": 1,
@@ -154,6 +283,7 @@
       "结论与决策含义"
     ],
     "report_path": "reports/zh/001.md",
-    "full_data_path": "data/full/001.json"
+    "full_data_path": "data/full/001.json",
+    "collection": "drb1"
   }
 ]
