@@ -151,11 +151,13 @@ async def _probe_retrieval_and_loop(
     retrieval_mgr: RetrievalManager,
     store: TaskStore,
     query: str,
+    *,
+    adapter: str = "web",
 ) -> tuple[bool, list[tuple[str, bool, str]]]:
     checks: list[tuple[str, bool, str]] = []
-    first = await retrieval_mgr.search_adapter("web", query, limit=2, content_mode="highlights")
-    second = await retrieval_mgr.search_adapter("web", query, limit=2, content_mode="highlights")
-    adapter_used = str(first.metadata.get("adapter_id") or "web")
+    first = await retrieval_mgr.search_adapter(adapter, query, limit=2, content_mode="highlights")
+    second = await retrieval_mgr.search_adapter(adapter, query, limit=2, content_mode="highlights")
+    adapter_used = str(first.metadata.get("adapter_id") or adapter)
     retrieval_ok = first.success and len(first.items) > 0
     cache_ok = second.success and bool(second.metadata.get("cache_hit"))
     checks.append((f"Retrieval ({adapter_used})", retrieval_ok, f"items={len(first.items)}, errors={first.errors[:1]}"))
@@ -180,9 +182,10 @@ async def _probe_retrieval_and_loop(
         draft_lines.extend(
             [f"Retrieved source {idx} ({title}) provides verifiable context for the query [S:{sid}].", ""]
         )
+    report_lang = "zh" if any("\u4e00" <= ch <= "\u9fff" for ch in query) else "en"
     filtered = filter_output_markdown("\n".join(draft_lines).strip(), allowed_source_ids=citation_reg.keys(), stage="doctor")
-    resolved = CitationResolver(report_language="en").resolve(filtered.markdown, citation_reg)
-    metrics = compute_report_metrics(filtered.markdown, citation_reg, report_language="en")
+    resolved = CitationResolver(report_language=report_lang).resolve(filtered.markdown, citation_reg)
+    metrics = compute_report_metrics(filtered.markdown, citation_reg, report_language=report_lang)
     store.write_text("doctor_report.md", resolved.body + "\n\n" + resolved.bibliography + "\n")
     loop_ok = (
         metrics.citation_precision_structural == 1.0
@@ -206,6 +209,7 @@ async def _run_doctor_async(
     env_files: list[Path],
     work_dir: Path,
     query: str,
+    adapter: str,
     skip_live: bool,
 ) -> bool:
     t0 = time.perf_counter()
@@ -232,9 +236,9 @@ async def _run_doctor_async(
     retrieval_mgr = RetrievalManager(cache_cfg, env=env)
     total_adapters, avail_adapters = _render_adapter_table(retrieval_mgr)
     checks: list[tuple[str, bool, str]] = [
-        ("Config & Adapters", total_adapters >= 13, f"{total_adapters} registered, {avail_adapters} available")
+        ("Config & Adapters", total_adapters >= 14, f"{total_adapters} registered, {avail_adapters} available")
     ]
-    all_ok = total_adapters >= 13
+    all_ok = total_adapters >= 14
 
     if skip_live:
         smoke = _offline_smoke_check(store)
@@ -243,7 +247,9 @@ async def _run_doctor_async(
     else:
         llm_ok, llm_checks = await _probe_llm_roles(cfg, env, ledger)
         checks.extend(llm_checks)
-        ret_ok, ret_checks = await _probe_retrieval_and_loop(retrieval_mgr, store, query)
+        ret_ok, ret_checks = await _probe_retrieval_and_loop(
+            retrieval_mgr, store, query, adapter=adapter
+        )
         checks.extend(ret_checks)
         all_ok = all_ok and llm_ok and ret_ok
 
@@ -277,6 +283,7 @@ def doctor(
     env_file: Annotated[list[Path] | None, typer.Option("--env-file", "-e", help="Optional .env file(s) loaded in order.")] = None,
     work_dir: Annotated[Path, typer.Option("--work-dir", help="Output directory for doctor probe artifacts.")] = Path("runs/doctor"),
     query: Annotated[str, typer.Option("--query", help="Minimal query for the live retrieval & cache probe.")] = "DeepSeek R1 reinforcement learning technical report",
+    adapter: Annotated[str, typer.Option("--adapter", "-a", help="Retrieval adapter ID to probe (default: 'web').")] = "web",
     skip_live: Annotated[bool, typer.Option("--skip-live", help="Skip live LLM and network calls (offline smoke only).")] = False,
 ) -> None:
     """Verify InnoResearcher config, tiered ModelRouter, retrieval adapters, and ReplayCache."""
@@ -286,6 +293,7 @@ def doctor(
             env_files=env_file or [],
             work_dir=work_dir,
             query=query,
+            adapter=adapter,
             skip_live=skip_live,
         )
     )

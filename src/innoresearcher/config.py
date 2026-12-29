@@ -120,6 +120,33 @@ class ModelsConfig(BaseModel):
         return self.lead if role == "lead" else self.worker
 
 
+class EduPaperConfig(BaseModel):
+    """Configuration for the Edu Paper DB (search.innospark.cn) REST retrieval adapter."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    api_key_env: str = "EDU_PAPER_API_KEY"
+    base_url: str = "https://search.innospark.cn"
+    search_type: Literal["keyword", "auto", "neural"] = "keyword"
+    include_raw_content: bool = True
+    include_bib: bool = True
+    max_characters: int = Field(default=3000, ge=200, le=10000)
+
+
+class AdapterRoutingConfig(BaseModel):
+    """Per-adapter enable/disable isolation and specialist adapter settings."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    disabled_adapters: list[str] = Field(default_factory=list)
+    edu_paper: EduPaperConfig = Field(default_factory=EduPaperConfig)
+
+    @field_validator("disabled_adapters")
+    @classmethod
+    def _clean_disabled(cls, items: list[str]) -> list[str]:
+        return [a.strip().casefold() for a in items if a and a.strip()]
+
+
 class RetrievalConfig(BaseModel):
     """Explicit configuration injected into retrieval adapters and ReplayCache."""
 
@@ -145,6 +172,7 @@ class RetrievalConfig(BaseModel):
     alpha_vantage_api_key_env: str = "ALPHA_VANTAGE_API_KEY"
     finance_proxy_env: str = "FINANCE_HTTP_PROXY"
     searxng_base_url_env: str = "SEARXNG_BASE_URL"
+    adapters: AdapterRoutingConfig = Field(default_factory=AdapterRoutingConfig)
     cache_mode: Literal["off", "read_write", "replay_only"] = "read_write"
     cache_path: str = "cache/retrieval_replay.sqlite"
     excluded_url_patterns: list[str] = Field(default_factory=list)
@@ -233,6 +261,8 @@ class InnoResearcherConfig(BaseModel):
 
 
 __all__ = [
+    "AdapterRoutingConfig",
+    "EduPaperConfig",
     "EvidenceConfig",
     "InnoResearcherConfig",
     "ModelsConfig",

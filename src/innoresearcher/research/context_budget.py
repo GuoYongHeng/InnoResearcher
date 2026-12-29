@@ -53,12 +53,14 @@ def format_explicit_constraints(plan: ResearchPlan) -> str:
     return "\n".join(lines)
 
 
-def source_domain_label(url: str, adapter_id: str = "") -> str:
+def source_domain_label(url: str, adapter_id: str = "", *, omit_url: bool = False) -> str:
     """Return a URL-free host and adapter provenance tag for evidence appraisal."""
+    adapter = (adapter_id or "").strip()
+    if omit_url:
+        return adapter or "academic"
     host = (urlsplit(url or "").hostname or "").strip().lower()
     if host.startswith("www."):
         host = host[4:]
-    adapter = (adapter_id or "").strip()
     if host and adapter:
         return f"{host} ({adapter})"
     return host or adapter or "unknown"
@@ -165,7 +167,11 @@ def _source_tag(card: EvidenceCard, full_text_ids: set[str] | None) -> str:
 
 def _domain_tag(card: EvidenceCard, citation_reg: dict[str, dict[str, Any]] | None) -> str:
     info = (citation_reg or {}).get(card.source_id, {})
-    label = source_domain_label(str(info.get("url") or ""), str(info.get("adapter_id") or ""))
+    label = source_domain_label(
+        str(info.get("url") or ""),
+        str(info.get("adapter_id") or ""),
+        omit_url=bool(info.get("omit_url")),
+    )
     return f" [{label}]" if label and label != "unknown" else ""
 
 

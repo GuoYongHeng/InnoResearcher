@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from loguru import logger
 from pydantic import BaseModel, ConfigDict, Field
@@ -26,6 +26,8 @@ _WEB_BACKEND_IDS = frozenset({"exa", "ddg", "searxng"})
 _KEYWORD_ADAPTER_IDS = frozenset(
     {"semantic_scholar", "pubmed", "pubchem", "nasa_ads", "openlibrary", "zenodo"}
 )
+_CHINESE_KEYWORD_ADAPTER_IDS = frozenset({"edu_paper"})
+_MIN_INLINE_FULL_TEXT_CHARS = 400
 
 
 class RetrievedSource(BaseModel):
@@ -103,7 +105,12 @@ class ResearchToolkit:
                 continue
             best = ", ".join(entry.get("best_for") or [])[:110]
             avoid = ", ".join(entry.get("not_for") or [])[:90]
-            style = " Query style: 4-7 concise English keywords." if aid in _KEYWORD_ADAPTER_IDS else ""
+            if aid in _KEYWORD_ADAPTER_IDS:
+                style = " Query style: 4-7 concise English keywords."
+            elif aid in _CHINESE_KEYWORD_ADAPTER_IDS:
+                style = " Query style: 2-6 concise Chinese keywords (space-separated)."
+            else:
+                style = ""
             parts = [f"- `{aid}` ({entry.get('cost_tier', 'free')}): {entry['purpose']}"]
             if best:
                 parts.append(f"Best for: {best}.")
@@ -170,9 +177,11 @@ class ResearchToolkit:
                 score = float(item.score) if isinstance(item.score, (int, float)) else 0.5
                 published = str(item.metadata.get("published_at") or item.metadata.get("year") or "")
                 alt_urls = extract_alt_fetch_urls(url, item.metadata)
+                inline_path = self._persist_inline_full_text(sid, item.metadata)
 
                 existing = self._sources.get(sid)
                 if existing is None:
+                    has_full = bool(inline_path)
                     record = RetrievedSource(
                         source_id=sid,
                         url=url,
@@ -182,20 +191,32 @@ class ResearchToolkit:
                         source_family_id=payload.source_family_id,
                         snippet=snippet,
                         score=score,
+                        has_full_text=has_full,
+                        content_path=inline_path,
                         alt_fetch_urls=alt_urls,
-                        fetch_status="snippet_only" if snippet else "pending",
+                        fetch_status="full_text" if has_full else ("snippet_only" if snippet else "pending"),
+                        fetch_method=f"{adapter_id}:inline" if has_full else "",
                     )
                 else:
                     merged_snippet = (
                         snippet if len(snippet) > len(existing.snippet) else existing.snippet
                     )
-                    record = existing.model_copy(
-                        update={
-                            "snippet": merged_snippet,
-                            "score": max(existing.score, score),
-                            "alt_fetch_urls": _merge_unique(existing.alt_fetch_urls, alt_urls),
-                        }
-                    )
+                    update_fields: dict[str, Any] = {
+                        "snippet": merged_snippet,
+                        "score": max(existing.score, score),
+                        "alt_fetch_urls": _merge_unique(existing.alt_fetch_urls, alt_urls),
+                    }
+                    if inline_path and not existing.has_full_text:
+                        update_fields.update(
+                            {
+                                "has_full_text": True,
+                                "content_path": inline_path,
+                                "fetch_status": "full_text",
+                                "fetch_method": f"{adapter_id}:inline",
+                                "fetch_error": "",
+                            }
+                        )
+                    record = existing.model_copy(update=update_fields)
                 self._sources[sid] = record
                 batch_sources.append(record)
 
@@ -203,6 +224,15 @@ class ResearchToolkit:
             self.registry_store.register(new_identities)
             self.registry_store.save_atomic()
         return batch_sources
+
+    def _persist_inline_full_text(self, source_id: str, metadata: Mapping[str, Any]) -> str:
+        raw_text = str(metadata.get("full_text") or "").strip()
+        if len(raw_text) < _MIN_INLINE_FULL_TEXT_CHARS:
+            return ""
+        raw_path = self.raw_dir / f"{source_id}.md"
+        if not raw_path.is_file() or raw_path.stat().st_size < len(raw_text):
+            atomic_write_text(raw_path, raw_text + "\n")
+        return str(raw_path)
 
     async def fetch(
         self,

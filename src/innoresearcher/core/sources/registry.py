@@ -93,13 +93,19 @@ class SourceRegistryStore:
                     continue
                 if sid in citation_map:
                     continue
-                citation_map[sid] = {
+                entry: dict[str, Any] = {
                     "url": url,
                     "title": identity.title or url,
                     "source_family_id": family_id,
                     "adapter_id": identity.adapter_id,
                     "doi": identity.doi,
                 }
+                citation = str(identity.identifiers.get("citation") or "").strip()
+                if citation:
+                    entry["citation"] = citation
+                if identity.identifiers.get("omit_citation_url") == "1":
+                    entry["omit_url"] = True
+                citation_map[sid] = entry
         return citation_map
 
     @property

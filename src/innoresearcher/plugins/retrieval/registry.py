@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from threading import RLock
 from typing import Any
@@ -30,8 +30,11 @@ class _Registration:
 class AdapterRegistry:
     """Single source of truth for adapter capabilities, availability, and creation."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, disabled_adapters: Iterable[str] | None = None) -> None:
         self._registrations: dict[str, _Registration] = {}
+        self._disabled_adapters: frozenset[str] = frozenset(
+            aid.strip().casefold() for aid in (disabled_adapters or ()) if aid and aid.strip()
+        )
         self._lock = RLock()
 
     def register(
@@ -104,6 +107,8 @@ class AdapterRegistry:
             registration = self._registrations.get(adapter_id)
         if registration is None:
             return AdapterAvailability(False, "adapter is not registered")
+        if adapter_id.strip().casefold() in self._disabled_adapters:
+            return AdapterAvailability(False, "disabled by configuration")
         check = registration.availability_check
         if check is None:
             return AdapterAvailability(True)

@@ -35,11 +35,12 @@ class _StubOfflineRetriever:
         )
 
 
-def test_default_registry_contains_public_adapters_only() -> None:
+def test_default_registry_contains_expected_adapters() -> None:
     reg = build_registry_from_config(RetrievalConfig(), env={})
     ids = {cap.adapter_id for cap in reg.list_capabilities(available_only=False)}
     assert ids == {
         "ddg",
+        "edu_paper",
         "exa",
         "finance",
         "github",
@@ -53,6 +54,7 @@ def test_default_registry_contains_public_adapters_only() -> None:
         "wikipedia",
         "zenodo",
     }
+    assert reg.availability("edu_paper").available is False
 
 
 async def test_replay_cache_and_toolkit_url_exclusion(tmp_path: Path) -> None:

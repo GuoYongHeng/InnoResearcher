@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from innoresearcher.config import RetrievalConfig
+from innoresearcher.config import RetrievalConfig, resolve_secret_env
 from innoresearcher.plugins.retrieval.adapters.registry_setup import register_default_adapters
 from innoresearcher.plugins.retrieval.exa_client import resolve_exa_api_key
 from innoresearcher.plugins.retrieval.registry import AdapterRegistry
@@ -34,6 +34,9 @@ def settings_from_config(
         for setting_key, field_name in _ENV_SETTING_FIELDS
     }
     settings["exa_api_key"] = resolve_exa_api_key(config, env)
+    edu_cfg = config.adapters.edu_paper
+    settings["edu_paper_api_key"] = resolve_secret_env(edu_cfg.api_key_env, env)
+    settings["edu_paper_config"] = edu_cfg
     settings["_retrieval_config"] = config
     if env is not None:
         settings["_env"] = dict(env)
@@ -47,7 +50,7 @@ def build_registry_from_config(
 ) -> AdapterRegistry:
     """Return a fresh registry wired with all default adapters (no process singletons)."""
     effective = config or RetrievalConfig()
-    registry = AdapterRegistry()
+    registry = AdapterRegistry(disabled_adapters=effective.adapters.disabled_adapters)
     register_default_adapters(registry, settings=settings_from_config(effective, env=env))
     return registry
 

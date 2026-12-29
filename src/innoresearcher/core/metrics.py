@@ -22,7 +22,8 @@ from innoresearcher.core.writing.citations import (
 from innoresearcher.core.writing.report_sanitize import has_internal_identifiers
 
 _NUM_CITE_RE = re.compile(r"\[(\d{1,3})\]")
-_BIB_ENTRY_RE = re.compile(r"^\[(\d{1,3})\]\s+.*?(https?://\S+)\s*$", re.MULTILINE)
+_BIB_LINE_RE = re.compile(r"^\[(\d{1,3})\]\s+(.+?)\s*$", re.MULTILINE)
+_TRAILING_URL_RE = re.compile(r"(https?://\S+)\s*$")
 _TABLE_SEP_RE = re.compile(r"^[\s|:\-—+]+$")
 _WS_RE = re.compile(r"\s+")
 
@@ -79,19 +80,41 @@ def compute_paragraph_repetition_ratio(
     return round(min(1.0, max(0.0, repeated / checked)), 4)
 
 
+def _build_bib_num_map(
+    bib_part: str,
+    registry: Mapping[str, Mapping[str, Any]],
+) -> dict[int, str | None]:
+    """Map assembled bibliography ``[N]`` numbers to ``source_id`` via URL or GB/T 7714 citation."""
+    index = build_source_registry_index(registry)
+    text_to_sid: dict[str, str] = {}
+    for sid, info in registry.items():
+        for field in ("citation", "title"):
+            val = _WS_RE.sub(" ", str(info.get(field) or "")).strip().casefold()
+            if val and val not in text_to_sid:
+                text_to_sid[val] = sid
+
+    bib_num_to_sid: dict[int, str | None] = {}
+    for match in _BIB_LINE_RE.finditer(bib_part):
+        num = int(match.group(1))
+        entry_text = match.group(2).strip()
+        url_match = _TRAILING_URL_RE.search(entry_text)
+        if url_match is not None:
+            url = url_match.group(1).rstrip(").,;]}>")
+            bib_num_to_sid[num] = index.source_id_for_url(url)
+        else:
+            norm = _WS_RE.sub(" ", entry_text).strip().casefold()
+            bib_num_to_sid[num] = text_to_sid.get(norm)
+    return bib_num_to_sid
+
+
 def _evaluate_assembled_numbered_citations(
     markdown: str,
     registry: Mapping[str, Mapping[str, Any]],
 ) -> tuple[str, int, int, list[str], list[str]]:
     """Fallback citation evaluator for already-assembled ``[N]`` + bibliography markdown."""
-    index = build_source_registry_index(registry)
-    bib_num_to_sid: dict[int, str | None] = {}
-    for match in _BIB_ENTRY_RE.finditer(markdown):
-        num = int(match.group(1))
-        url = match.group(2).rstrip(").,;]}>")
-        bib_num_to_sid[num] = index.source_id_for_url(url)
-
     body = strip_embedded_bibliography(markdown)
+    bib_part = markdown[len(body) :] if markdown.startswith(body) else markdown
+    bib_num_to_sid = _build_bib_num_map(bib_part, registry)
     total_markers = 0
     valid_markers = 0
     cited_sids: list[str] = []

@@ -54,13 +54,23 @@ def item_to_identity_payload(
 ) -> SourceIdentityPayload:
     """Bridge one ``RetrievalItem`` into InnoResearcher's canonical ``SourceIdentityPayload``."""
     authors = item.metadata.get("authors")
+    identifiers: dict[str, str] = {}
     doi = str(item.metadata.get("doi") or "").strip()
-    identifiers = {"doi": doi} if doi else None
+    if doi:
+        identifiers["doi"] = doi
+    citation = str(item.metadata.get("citation") or "").strip()
+    if citation:
+        identifiers["citation"] = citation
+    lngid = str(item.metadata.get("lngid") or "").strip()
+    if lngid:
+        identifiers["lngid"] = lngid
+    if item.metadata.get("omit_citation_url"):
+        identifiers["omit_citation_url"] = "1"
     domain_identity = DomainSourceIdentity.from_url_title(
         url=item.url,
         title=item.title,
         authors=authors if isinstance(authors, (list, tuple, str)) else None,
-        identifiers=identifiers,
+        identifiers=identifiers or None,
     )
     resolved_adapter = adapter_id or str(item.metadata.get("adapter_id") or "")
     return domain_identity.payload(adapter_id=resolved_adapter)

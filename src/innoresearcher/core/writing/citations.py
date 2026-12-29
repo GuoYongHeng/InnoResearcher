@@ -130,7 +130,15 @@ class CitationResolver:
             title = str(info.get("title") or url)
             if title.startswith("**URL**") or title.startswith("http"):
                 title = url
-            bib_lines.append(f"[{num}] {title} — {url}")
+            omit_url = bool(info.get("omit_url"))
+            citation = str(info.get("citation") or "").strip()
+            if omit_url:
+                bib_lines.append(f"[{num}] {citation or title}")
+            elif citation:
+                suffix = f" — {url}" if url and url not in citation else ""
+                bib_lines.append(f"[{num}] {citation}{suffix}")
+            else:
+                bib_lines.append(f"[{num}] {title} — {url}")
 
         return CitationResult(
             body=resolved,

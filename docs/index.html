@@ -6,7 +6,7 @@
   <title>InnoResearcher — #1 Open-Source Deep Research Agent on DRB1 | iAIE, ECNU</title>
   <meta name="description" content="InnoResearcher (DeepSeek-V4.1-Flash): #2 Overall & #1 Open-Source (56.79, Apache-2.0) on DeepResearch Bench (DRB1 · GPT-5.5), extended with a 670,000+ Chinese education academic papers corpus. Developed by iAIE, East China Normal University." />
   <link rel="icon" type="image/svg+xml" href="assets/innoresearcher-logo.svg" />
-  <link rel="stylesheet" href="styles.css?v=20261227v5" />
+  <link rel="stylesheet" href="styles.css?v=20261229v2" />
 </head>
 <body>
   <!-- Ambient frosted lavender cloud mesh (aligned to InnoSpark visual language) -->
@@ -354,7 +354,7 @@
                 </div>
                 <div>
                   <h3 data-i18n="pil2_title">Pluggable Web &amp; Vertical Academic Retrieval</h3>
-                  <p data-i18n="pil2_desc">Ships with 13 open retrieval adapters (69–369 sources/report on DRB1, median 180) and plugs into vertical corpora like the 670k+ Chinese Edu Papers DB (GB/T 7714).</p>
+                  <p data-i18n="pil2_desc">Ships with 14 retrieval adapters (13 open/public + native edu_paper for the 670k+ Chinese Edu Papers DB with GB/T 7714 citations; 69–369 sources/report on DRB1, median 180).</p>
                 </div>
               </div>
 
@@ -415,7 +415,7 @@
           <span class="tag-pill tag-pill-emerald" data-i18n="edu_tag">Vertical Academic Grounding · 670,000+ Papers DB</span>
           <h2 class="section-title" data-i18n="edu_title">Education Academic Papers Corpus Showcase</h2>
           <p class="section-subtitle" data-i18n="edu_subtitle">
-            Demonstrating InnoResearcher's pluggable retrieval architecture in vertical domain research: connecting a 670,000+ Chinese peer-reviewed education journal corpus (full-text Markdown + GB/T 7714 bibliography) with cross-lingual Semantic Scholar fusion across Higher, Vocational, and K-12 Education.
+            Demonstrating InnoResearcher's pluggable retrieval architecture in vertical domain research: connecting EduPaper (1977–2025, 291 Chinese PKU/CSSCI/CSCD core education journals, 670,822 metadata records &amp; 670,794 full-text Markdown papers with deterministic GB/T 7714-2015 citations) alongside cross-lingual Semantic Scholar fusion across Higher, Vocational, and K-12 Education.
           </p>
         </div>
 
@@ -443,8 +443,12 @@
         <div id="edu-cards-grid" class="edu-cards-grid"></div>
 
         <p class="edu-adapter-note" data-i18n="edu_adapter_note">
-          Note: The public Apache-2.0 repository ships with 13 open/keyless retrieval adapters ready to run out-of-the-box; the 670,000+ Chinese education papers channel (`edu_paper`) is an institutional research adapter developed at iAIE, ECNU, illustrating how proprietary vertical knowledge bases plug cleanly into the same 5-stage synthesis engine.
+          Adapter open-sourced &amp; ready to plug in: This repository ships with 13 open/public retrieval adapters plus the native edu_paper adapter for EduPaper (1977–2025, 291 core journals, 670,822 records, full-text Markdown + GB/T 7714-2015). No API key (EDU_PAPER_API_KEY) is bundled—it fails open safely when unset. Apply for an academic or developer key via the EduPaper portal or email yhguo@mail.ecnu.edu.cn (typically approved within 1 business day).
         </p>
+        <div class="edu-portal-links">
+          <a class="edu-portal-pill edu-portal-pill-primary" href="https://search-site.innospark.cn/" target="_blank" rel="noopener noreferrer" data-i18n="edu_portal_btn">EduPaper Service Portal (search-site.innospark.cn) ↗</a>
+          <a class="edu-portal-pill" href="https://search-site.innospark.cn/#apply" target="_blank" rel="noopener noreferrer" data-i18n="edu_apply_btn">Request API Key · yhguo@mail.ecnu.edu.cn ↗</a>
+        </div>
       </div>
     </section>
 
@@ -583,11 +587,11 @@
             <pre id="bibtex-block" class="bibtex-pre"><code>@misc{innoresearcher2026,
   title  = {InnoResearcher: Evidence-Grounded Deep Research Agent
             with Sequential Rolling-Manuscript Synthesis},
-  author = {{InnoResearcher Team}},
+  author = {Chang Song and Yongheng Guo and Hao Hao},
   howpublished = {Shanghai Institute of AI for Education (iAIE),
                   East China Normal University},
   year   = {2026},
-  url    = {https://sawyercooper.github.io/InnoResearcher/}
+  url    = {https://innoresearcher-home.innospark.cn/}
 }</code></pre>
           </div>
         </div>
@@ -598,11 +602,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <strong>InnoResearcher Team</strong>
+        <strong data-i18n="footer_authors">Chang Song, Yongheng Guo, Hao Hao</strong>
         <span data-i18n="footer_org">Shanghai Institute of AI for Education (iAIE), East China Normal University (ECNU)</span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/SawyerCooper/InnoResearcher" target="_blank" rel="noopener noreferrer" data-i18n="footer_repo">GitHub Repository</a>
+        <a href="https://search-site.innospark.cn/" target="_blank" rel="noopener noreferrer" data-i18n="footer_edupaper">EduPaper Data Service</a>
         <a href="https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard" target="_blank" rel="noopener noreferrer" data-i18n="footer_lb">DRB1 Leaderboard</a>
         <a href="https://github.com/SawyerCooper/InnoResearcher/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_contact">Contact / Issues</a>
         <a href="https://innospark.cn/" target="_blank" rel="noopener noreferrer" data-i18n="footer_innospark">启创·InnoSpark</a>
@@ -627,6 +632,6 @@
   <!-- Bottom-right Floating Circular Language Switcher (exact InnoSpark FAB placement) -->
   <button type="button" id="lang-fab" class="lang-fab" aria-label="Switch language" title="Switch language / 切换语言">中文</button>
 
-  <script src="app.js?v=20261227v5" defer></script>
+  <script src="app.js?v=20261229v2" defer></script>
 </body>
 </html>

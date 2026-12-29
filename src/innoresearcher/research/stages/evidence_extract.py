@@ -81,7 +81,10 @@ def build_extract_prompt(
         focus_query = hints.get(src.source_id) or plan.topic_summary
         focused = focus_extract_text(text, focus_query, _MAX_EXTRACT_CHARS_PER_SOURCE)
         sanitized = project_evidence_sources(focused, citation_reg)
-        domain_tag = source_domain_label(src.url, src.adapter_id)
+        src_info = citation_reg.get(src.source_id, {})
+        domain_tag = source_domain_label(
+            src.url, src.adapter_id, omit_url=bool(src_info.get("omit_url"))
+        )
         blocks.append(
             f"### Source [S:{src.source_id}]\n"
             f"- Title: {src.title}\n"

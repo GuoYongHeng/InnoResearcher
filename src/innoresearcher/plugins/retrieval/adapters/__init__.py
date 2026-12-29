@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from innoresearcher.plugins.retrieval.adapters.base import BaseRetrievalAdapter
 from innoresearcher.plugins.retrieval.adapters.ddg import DuckDuckGoAdapter
+from innoresearcher.plugins.retrieval.adapters.edu_paper import (
+    EduPaperAdapter,
+    register_edu_paper_adapter,
+)
 from innoresearcher.plugins.retrieval.adapters.exa import ExaAdapter, register_exa_adapter
 from innoresearcher.plugins.retrieval.adapters.github import GitHubAdapter
 from innoresearcher.plugins.retrieval.adapters.http import HttpRetrievalAdapter
@@ -26,6 +30,7 @@ from innoresearcher.plugins.retrieval.finance import (
 __all__ = [
     "BaseRetrievalAdapter",
     "DuckDuckGoAdapter",
+    "EduPaperAdapter",
     "ExaAdapter",
     "FinanceAdapter",
     "GitHubAdapter",
@@ -41,6 +46,7 @@ __all__ = [
     "ZenodoAdapter",
     "parse_finance_query",
     "register_default_adapters",
+    "register_edu_paper_adapter",
     "register_exa_adapter",
     "register_finance_adapter",
 ]

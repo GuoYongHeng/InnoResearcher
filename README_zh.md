@@ -10,8 +10,8 @@
 *[「启创·InnoSpark」智能教育生态](https://innospark.cn/)成员*
 
 [![DRB1 官方榜单](https://img.shields.io/badge/DRB1_官方榜单-总榜第2_%C2%B7_开源第1_(56.79)-0d946e?style=for-the-badge)](https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard)
-[![中文主页](https://img.shields.io/badge/中文主页-在线交互预览-525ef4?style=for-the-badge)](https://sawyercooper.github.io/InnoResearcher/?lang=zh)
-[![English Page](https://img.shields.io/badge/Project_Page-English-7882ff?style=for-the-badge)](https://sawyercooper.github.io/InnoResearcher/)
+[![中文主页](https://img.shields.io/badge/中文主页-国内直连-525ef4?style=for-the-badge)](https://innoresearcher-home.innospark.cn/?lang=zh)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-国际镜像-7882ff?style=for-the-badge)](https://sawyercooper.github.io/InnoResearcher/?lang=zh)
 [![Backbone](https://img.shields.io/badge/基座模型-DeepSeek--V4.1--Flash-2563eb?style=for-the-badge)](#drb1-官方榜单成绩)
 [![License](https://img.shields.io/badge/开源协议-Apache_2.0-0d946e?style=for-the-badge)](LICENSE)
 
@@ -42,7 +42,7 @@
 
 除通用公网研究基准外，InnoResearcher 的可插拔检索架构可无缝对接垂直专业知识库——我们在**67 万篇中文教育学学术论文库（`edu_paper`）**专题实证中，结合 `Semantic Scholar` 国际文献跨语种融合，系统完成了覆盖**高等教育、职业教育与基础教育**全学段的三篇深度专题报告，全面输出标准 **GB/T 7714** 参考文献著录，实现 **`1.000`** 结构化引用精度与零幻觉溯源。
 
-本公开仓库完整提供可运行的 **5 阶段 `innoresearcher` 开源引擎代码**（`src/innoresearcher/`）、**DRB1** 100 道基准题的官方提交文件（[`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`](data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl)）、全部 **103 篇独立可读 Markdown 报告**（[`reports/zh/`](reports/zh/)、[`reports/en/`](reports/en/) 与 [`reports/edu/`](reports/edu/)），以及交互式 **GitHub Pages 项目主页**（[sawyercooper.github.io/InnoResearcher/?lang=zh](https://sawyercooper.github.io/InnoResearcher/?lang=zh)）。
+本公开仓库完整提供可运行的 **5 阶段 `innoresearcher` 开源引擎代码**（`src/innoresearcher/`）、**DRB1** 100 道基准题的官方提交文件（[`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`](data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl)）、全部 **103 篇独立可读 Markdown 报告**（[`reports/zh/`](reports/zh/)、[`reports/en/`](reports/en/) 与 [`reports/edu/`](reports/edu/)），以及交互式**项目主页**（国内直连：[innoresearcher-home.innospark.cn](https://innoresearcher-home.innospark.cn/?lang=zh) · GitHub Pages 镜像：[sawyercooper.github.io/InnoResearcher](https://sawyercooper.github.io/InnoResearcher/?lang=zh)）。
 
 ---
 
@@ -61,15 +61,28 @@
 
 ## 67 万篇教育学论文库专题实证
 
-为验证系统在垂直专业学术知识库上的循证深度，我们将可插拔检索框架接入研究院内部 **67 万篇中文教育学核心论文库**（`edu_paper`，直接返回全文重建 Markdown 与标准 **GB/T 7714** 引文），并与 `Semantic Scholar` 国际教育文献跨语种融合。在覆盖中国**高等教育、职业教育、基础教育**全学段的三篇专题实证中，累计引用 **357 篇独立同行评议文献**（含 **`89`** 种中文教育学核心期刊的 `292` 篇论文 + `65` 篇国际研究、`1,623` 处行内标注），实现 **`1.000`** 结构化引用精度与 **`0`** 内部标记泄露：
+为验证系统在垂直专业学术知识库上的循证深度，我们将可插拔检索框架接入 **[EduPaper 教育论文数据服务](https://search-site.innospark.cn/)**（`edu_paper` —— 连续收录 **1977—2025 年共 49 年**、**291 种**北大 / 南大 / CSCD 中文核心期刊，含 **670,822 条**论文元数据、**670,794 篇**重建 Markdown 全文与确定性 **GB/T 7714-2015** 引文），并与 `Semantic Scholar` 国际教育文献跨语种融合。在覆盖中国**高等教育、职业教育、基础教育**全学段的三篇专题实证中，累计引用 **357 篇独立同行评议文献**（含 **`89`** 种中文教育学核心期刊的 `292` 篇论文 + `65` 篇国际研究、`1,623` 处行内标注），实现 **`1.000`** 结构化引用精度与 **`0`** 内部标记泄露：
 
 | 学段专题 | 报告标题 | 引用文献 | 中文期刊 | 证据卡 | 正文字数 | 查阅入口 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **高等教育**（`edu_01`） | 人工智能与大语言模型赋能中国高等教育数字化转型：教学范式、评价改革、伦理治理与教师胜任力（2021—2025） | `93` *（93 中文期刊）* | `53` 种 | `152` | `51,914` | [工作台全文](https://sawyercooper.github.io/InnoResearcher/?lang=zh#workspace) · [原始 .md](reports/edu/edu_01.md) |
-| **职业教育**（`edu_02`） | 中国职业教育数字化转型与产教融合（2021—2025）：四大主题现状、机制性瓶颈与分阶段推进路线 | `89` *（80 中文 + 9 国际）* | `31` 种 | `174` | `65,634` | [工作台全文](https://sawyercooper.github.io/InnoResearcher/?lang=zh#workspace) · [原始 .md](reports/edu/edu_02.md) |
-| **基础教育**（`edu_03`） | 基础教育阶段人工智能自适应学习与精准教学：实证效果、应用边界与减负提质机制 | `175` *（119 中文 + 56 国际）* | `47` 种 | `325` | `55,751` | [工作台全文](https://sawyercooper.github.io/InnoResearcher/?lang=zh#workspace) · [原始 .md](reports/edu/edu_03.md) |
+| **高等教育**（`edu_01`） | 人工智能与大语言模型赋能中国高等教育数字化转型：教学范式、评价改革、伦理治理与教师胜任力（2021—2025） | `93` *（93 中文期刊）* | `53` 种 | `152` | `51,914` | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=edu_01#workspace) · [原始 .md](reports/edu/edu_01.md) |
+| **职业教育**（`edu_02`） | 中国职业教育数字化转型与产教融合（2021—2025）：四大主题现状、机制性瓶颈与分阶段推进路线 | `89` *（80 中文 + 9 国际）* | `31` 种 | `174` | `65,634` | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=edu_02#workspace) · [原始 .md](reports/edu/edu_02.md) |
+| **基础教育**（`edu_03`） | 基础教育阶段人工智能自适应学习与精准教学：实证效果、应用边界与减负提质机制 | `175` *（119 中文 + 56 国际）* | `47` 种 | `325` | `55,751` | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=edu_03#workspace) · [原始 .md](reports/edu/edu_03.md) |
 
-> *说明：* 公开 Apache-2.0 仓库默认内置 **13 个公开检索适配器**开箱即用；67 万篇中文教育学论文库渠道（`edu_paper`）为上海智能教育研究院内部垂直学术检索适配器，直观展示同一套 5 阶段循证引擎在专业学术库上的扩展效果。
+### 启用 67 万篇中文教育学论文库接口（`edu_paper`）
+
+本 Apache-2.0 公开仓库现已同步内置 **67 万篇中文教育学论文库原生检索适配器**（[`src/innoresearcher/plugins/retrieval/adapters/edu_paper.py`](src/innoresearcher/plugins/retrieval/adapters/edu_paper.py)），与原有的 **13 个公开检索适配器**共同组成 **14 个可插拔检索源**（支持全文 Markdown 自动落盘与标准 GB/T 7714 引文著录）。出于学术数据授权与安全规范，**本仓库不提供默认 API Key**：
+
+- **默认安全降级（Fail-Open）**：在 `.env` 中将 `EDU_PAPER_API_KEY=` 留空时，系统会自动跳过 `edu_paper` 并正常使用全部公开检索适配器，不影响开箱运行。
+- **如何申请 API Key**：前往 **[EduPaper 服务官网](https://search-site.innospark.cn/#apply)**（`search-site.innospark.cn`）浏览 1977—2025 年 291 种核心期刊 670,822 条语料详情并一键发起邮件申请，或直接致信 **[yhguo@mail.ecnu.edu.cn](mailto:yhguo@mail.ecnu.edu.cn)**（注明姓名与机构、使用场景、预计调用量与所需权限），通常 1 个工作日内审批并分配独立配额（**华东师范大学上海智能教育研究院 iAIE**）。
+- **配置密钥后快速验证**：
+  ```bash
+  # 1. 在 .env 中填入申请到的 EDU_PAPER_API_KEY=<your_key>
+  # 2. 使用 doctor 探针验证论文库连通性、ReplayCache 缓存与 GB/T 7714 引用闭环：
+  uv run innoresearcher doctor --config configs/default.yaml --env-file .env \
+    --adapter edu_paper --query "人工智能 高等教育数字化"
+  ```
+- **纯公网评测隔离**：若环境变量中已配置 `EDU_PAPER_API_KEY`，但希望在通用公网基准评测中禁用该渠道，可在 [`configs/default.yaml`](configs/default.yaml) 的 `retrieval.adapters.disabled_adapters` 中加入 `"edu_paper"` 即可强制隔离。
 
 ---
 
@@ -164,21 +177,21 @@ uv run innoresearcher run \
 
 ## 精选报告导览
 
-以下 **9 篇精选报告**（含 3 篇 67 万中文教育论文库实证 + 6 篇跨学科 DRB1 代表报告）均可在[在线交互工作台](https://sawyercooper.github.io/InnoResearcher/?lang=zh#workspace)完整滚动阅读、按章跳转并点击任意 `[n]` 核验原始网页、DOI 或 GB/T 7714 期刊引文：
+以下 **9 篇精选报告**（含 3 篇 67 万中文教育论文库实证 + 6 篇跨学科 DRB1 代表报告）均可在[在线交互工作台](https://innoresearcher-home.innospark.cn/?lang=zh#workspace)完整滚动阅读、按章跳转并点击任意 `[n]` 核验原始网页、DOI 或 GB/T 7714 期刊引文：
 
 | 编号 | 轨道 | 学科 / 专题 | 报告标题 | 来源数 | 证据卡 | 查阅入口 |
 | :---: | :---: | :--- | :--- | :---: | :---: | :--- |
-| `edu_01` | 67万论文库 | 高等教育 | 人工智能与大语言模型赋能中国高等教育数字化转型（2021—2025） | 93 | 152 | [工作台全文](https://sawyercooper.github.io/InnoResearcher/?lang=zh#workspace) · [原始 .md](reports/edu/edu_01.md) |
-| `edu_02` | 67万论文库 | 职业教育 | 中国职业教育数字化转型与产教融合（2021—2025） | 89 | 174 | [工作台全文](https://sawyercooper.github.io/InnoResearcher/?lang=zh#workspace) · [原始 .md](reports/edu/edu_02.md) |
-| `edu_03` | 67万论文库 | 基础教育 | 基础教育阶段人工智能自适应学习与精准教学 | 175 | 325 | [工作台全文](https://sawyercooper.github.io/InnoResearcher/?lang=zh#workspace) · [原始 .md](reports/edu/edu_03.md) |
-| `021` | DRB1 中文 | 教育与就业 | 人工智能与教育的双向作用：应用现状、落地场景、现实挑战与高端人才培养体系 | 273 | 433 | [工作台全文](https://sawyercooper.github.io/InnoResearcher/?lang=zh#workspace) · [原始 .md](reports/zh/021.md) |
-| `071` | DRB1 英文 | 教育与就业 | AIGC in K-12 Classrooms: A Global Case Atlas of Application Categories & Evidence | 259 | 429 | [工作台全文](https://sawyercooper.github.io/InnoResearcher/#workspace) · [Raw .md](reports/en/071.md) |
-| `014` | DRB1 中文 | 科学与技术 | 全球数学与量子计算交叉团队图谱：五维比较与未来5–10年突破潜力评估 | 369 | 738 | [工作台全文](https://sawyercooper.github.io/InnoResearcher/?lang=zh#workspace) · [原始 .md](reports/zh/014.md) |
-| `069` | DRB1 英文 | 软件开发 | Google A2A and Anthropic MCP: Layer Differences, Composition Patterns & Trade-offs | 120 | 228 | [工作台全文](https://sawyercooper.github.io/InnoResearcher/#workspace) · [Raw .md](reports/en/069.md) |
-| `062` | DRB1 英文 | 科学与技术 | Scaling Trapped-Ion Quantum Computing: A Comparative Assessment | 279 | 525 | [工作台全文](https://sawyercooper.github.io/InnoResearcher/#workspace) · [Raw .md](reports/en/062.md) |
-| `001` | DRB1 中文 | 金融与商业 | 中国九阶层收入与家庭财务状况：分层实证、中产口径与规模测算 | 172 | 378 | [工作台全文](https://sawyercooper.github.io/InnoResearcher/?lang=zh#workspace) · [原始 .md](reports/zh/001.md) |
+| `edu_01` | 67万论文库 | 高等教育 | 人工智能与大语言模型赋能中国高等教育数字化转型（2021—2025） | 93 | 152 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=edu_01#workspace) · [原始 .md](reports/edu/edu_01.md) |
+| `edu_02` | 67万论文库 | 职业教育 | 中国职业教育数字化转型与产教融合（2021—2025） | 89 | 174 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=edu_02#workspace) · [原始 .md](reports/edu/edu_02.md) |
+| `edu_03` | 67万论文库 | 基础教育 | 基础教育阶段人工智能自适应学习与精准教学 | 175 | 325 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=edu_03#workspace) · [原始 .md](reports/edu/edu_03.md) |
+| `021` | DRB1 中文 | 教育与就业 | 人工智能与教育的双向作用：应用现状、落地场景、现实挑战与高端人才培养体系 | 273 | 433 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=21#workspace) · [原始 .md](reports/zh/021.md) |
+| `071` | DRB1 英文 | 教育与就业 | AIGC in K-12 Classrooms: A Global Case Atlas of Application Categories & Evidence | 259 | 429 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=en&sample=71#workspace) · [Raw .md](reports/en/071.md) |
+| `014` | DRB1 中文 | 科学与技术 | 全球数学与量子计算交叉团队图谱：五维比较与未来5–10年突破潜力评估 | 369 | 738 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=14#workspace) · [原始 .md](reports/zh/014.md) |
+| `069` | DRB1 英文 | 软件开发 | Google A2A and Anthropic MCP: Layer Differences, Composition Patterns & Trade-offs | 120 | 228 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=en&sample=69#workspace) · [Raw .md](reports/en/069.md) |
+| `062` | DRB1 英文 | 科学与技术 | Scaling Trapped-Ion Quantum Computing: A Comparative Assessment | 279 | 525 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=en&sample=62#workspace) · [Raw .md](reports/en/062.md) |
+| `001` | DRB1 中文 | 金融与商业 | 中国九阶层收入与家庭财务状况：分层实证、中产口径与规模测算 | 172 | 378 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=1#workspace) · [原始 .md](reports/zh/001.md) |
 
-> 查看全部 **103 篇报告**：[`reports/edu/`](reports/edu/)（`edu_01.md–edu_03.md`）、[`reports/zh/`](reports/zh/)（`001.md–050.md`）、[`reports/en/`](reports/en/)（`051.md–100.md`）或网页版[全量检索目录](https://sawyercooper.github.io/InnoResearcher/?lang=zh#reports)。
+> 查看全部 **103 篇报告**：[`reports/edu/`](reports/edu/)（`edu_01.md–edu_03.md`）、[`reports/zh/`](reports/zh/)（`001.md–050.md`）、[`reports/en/`](reports/en/)（`051.md–100.md`）或网页版[全量检索目录](https://innoresearcher-home.innospark.cn/?lang=zh#reports)。
 
 ---
 
@@ -189,7 +202,7 @@ InnoResearcher/
 ├── src/innoresearcher/                          # 可运行 5 阶段深度研究引擎源码（Apache-2.0）
 │   ├── config.py                                # 零全局状态的显式 Pydantic 配置模型
 │   ├── core/                                    # 分级模型路由、信源注册表、引用解析与报告诊断
-│   ├── plugins/retrieval/                       # 13 个公开检索适配器、ReplayCache 与网页抓取器
+│   ├── plugins/retrieval/                       # 14 个检索适配器（13 公开 + edu_paper）、ReplayCache 与网页抓取器
 │   ├── research/                                # 5 阶段流水线（规划、取证、蓝图、滚动撰写、精修）
 │   └── cli/                                     # 命令行入口（`innoresearcher run` / `doctor`）
 ├── configs/default.yaml                         # 通用 OpenAI 兼容模型与检索默认配置
@@ -218,10 +231,10 @@ InnoResearcher 孵化于**华东师范大学上海智能教育研究院（iAIE�
 ```bibtex
 @misc{innoresearcher2026,
   title        = {InnoResearcher: Evidence-Grounded Deep Research Agent with Sequential Rolling-Manuscript Synthesis},
-  author       = {{InnoResearcher Team}},
+  author       = {宋畅, 郭永恒, 郝昊},
   howpublished = {Shanghai Institute of AI for Education (iAIE), East China Normal University},
   year         = {2026},
-  url          = {https://sawyercooper.github.io/InnoResearcher/}
+  url          = {https://innoresearcher-home.innospark.cn/}
 }
 ```
 

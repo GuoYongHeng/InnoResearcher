@@ -40,6 +40,11 @@ def canonical_cache_key(
             "search_type",
             "full_text_limit",
             "max_characters",
+            "year_min",
+            "year_max",
+            "journal",
+            "author",
+            "subject",
         }
         and v is not None
     }

@@ -40,6 +40,18 @@ retrieval:
   exa_max_retries: 2
   exa_circuit_failure_threshold: 10
   http_timeout: 30.0
+  adapters:
+    # Add adapter IDs here (e.g., ["edu_paper"]) to force-disable them even if API keys are set in .env.
+    disabled_adapters: []
+    edu_paper:
+      # Optional 670k+ Chinese Education Academic Papers DB (auto-enables when EDU_PAPER_API_KEY is set).
+      # API key is not bundled — contact repository maintainers or iAIE, ECNU to request access.
+      api_key_env: EDU_PAPER_API_KEY
+      base_url: https://search.innospark.cn
+      search_type: keyword
+      include_raw_content: true
+      include_bib: true
+      max_characters: 3000
   cache_mode: read_write
   cache_path: cache/retrieval_replay.sqlite
   excluded_url_patterns: []

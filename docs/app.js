@@ -16,7 +16,7 @@
   const REPO_BASE = "https://github.com/SawyerCooper/InnoResearcher/blob/main/";
   const LEADERBOARD_URL =
     "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard";
-  const ASSET_VER = "20261227v5";
+  const ASSET_VER = "20261229v1";
 
   const I18N = {
     en: {
@@ -95,7 +95,7 @@
         "18,308 DRB1 refs + 357 Edu DB peer-reviewed refs (1,623 inline markers) verified with zero internal-ID leaks, zero bare body URLs, and 99.99%+ grounding precision.",
       pil2_title: "Pluggable Web & Vertical Academic Retrieval",
       pil2_desc:
-        "Ships with 13 open retrieval adapters (69–369 sources/report on DRB1, median 180) and plugs into vertical corpora like the 670k+ Chinese Edu Papers DB (GB/T 7714).",
+        "Ships with 14 retrieval adapters (13 open/public + native edu_paper for the 670k+ Chinese Edu Papers DB with GB/T 7714 citations; 69–369 sources/report on DRB1, median 180).",
       pil3_title: "Quantitative Tables & Instruction Precision",
       pil3_desc:
         "Leads the DRB1 Top 4 in Instruction Following (56.59) through structured comparison tables, explicit statistical boundaries, and disciplined scope adherence.",
@@ -115,13 +115,15 @@
       edu_tag: "Vertical Academic Grounding · 670,000+ Papers DB",
       edu_title: "Education Academic Papers Corpus Showcase",
       edu_subtitle:
-        "Demonstrating InnoResearcher's pluggable retrieval architecture in vertical domain research: connecting a 670,000+ Chinese peer-reviewed education journal corpus (full-text Markdown + GB/T 7714 bibliography) with cross-lingual Semantic Scholar fusion across Higher, Vocational, and K-12 Education.",
+        "Demonstrating InnoResearcher's pluggable retrieval architecture in vertical domain research: connecting EduPaper (1977–2025, 291 Chinese PKU/CSSCI/CSCD core education journals, 670,822 metadata records & 670,794 full-text Markdown papers with deterministic GB/T 7714-2015 citations) alongside cross-lingual Semantic Scholar fusion across Higher, Vocational, and K-12 Education.",
       edu_kpi_1: "Indexed Chinese Education Papers",
       edu_kpi_2: "Cited Peer-Reviewed Papers (292 CN + 65 Int'l)",
       edu_kpi_3: "Unique Chinese Education Journals Cited",
       edu_kpi_4: "Structural Citation Precision · 1,623 Markers",
       edu_adapter_note:
-        "Note: The public Apache-2.0 repository ships with 13 open/keyless retrieval adapters ready to run out-of-the-box; the 670,000+ Chinese education papers channel (edu_paper) is an institutional research adapter developed at iAIE, ECNU, illustrating how proprietary vertical knowledge bases plug cleanly into the same 5-stage synthesis engine.",
+        "Adapter open-sourced & ready to plug in: This repository ships with 13 open/public retrieval adapters plus the native edu_paper adapter for EduPaper (1977–2025, 291 core journals, 670,822 records, full-text Markdown + GB/T 7714-2015). No API key (EDU_PAPER_API_KEY) is bundled—it fails open safely when unset. Apply for an academic or developer key via the EduPaper portal or email yhguo@mail.ecnu.edu.cn (typically approved within 1 business day).",
+      edu_portal_btn: "EduPaper Service Portal (search-site.innospark.cn) ↗",
+      edu_apply_btn: "Request API Key · yhguo@mail.ecnu.edu.cn ↗",
       rep_title: "All 103 Open Reports, Ready for Inspection",
       rep_subtitle:
         "Browse all 100 DeepResearch Bench (DRB1) English & Chinese reports plus 3 vertical reports grounded in the 670,000+ Chinese education papers corpus—directly in the interactive workspace or as raw Markdown on GitHub.",
@@ -162,8 +164,10 @@
       bib_title: "Citation",
       bib_copy: "Copy BibTeX",
       bib_copied: "Copied!",
+      footer_authors: "Chang Song, Yongheng Guo, Hao Hao",
       footer_org: "Shanghai Institute of AI for Education (iAIE), East China Normal University (ECNU)",
       footer_repo: "GitHub Repository",
+      footer_edupaper: "EduPaper Data Service",
       footer_lb: "DRB1 Leaderboard",
       footer_contact: "Contact / Issues",
       footer_innospark: "InnoSpark Ecosystem",
@@ -293,7 +297,7 @@
         "DRB1 18,308 条参考文献 + 教育论文库 357 篇核心文献（1,623 处行内标注），零内部泄露、零正文裸 URL，溯源精度 ≥ 99.99%。",
       pil2_title: "公网与垂域学术库可插拔检索",
       pil2_desc:
-        "Apache-2.0 开源版内置 13 个公开检索适配器（DRB1 单篇 69–369 独立信源，中位数 180），并支持扩展接入 67 万中文教育论文库（GB/T 7714）。",
+        "Apache-2.0 开源版内置 14 个检索适配器（13 个公开检索源 + 67 万中文教育论文库原生 edu_paper 接口，DRB1 单篇 69–369 独立信源，中位数 180）。",
       pil3_title: "定量对比表与指令遵循领先",
       pil3_desc:
         "在 DRB1 前四名中位居指令遵循维度第一（56.59），以多维定量对比表、清晰统计口径与范围聚焦取代松散拼凑。",
@@ -313,13 +317,15 @@
       edu_tag: "垂域学术循证拓展 · 67 万篇中文教育论文库",
       edu_title: "67 万篇教育学论文库专题实证",
       edu_subtitle:
-        "展现系统面向垂域专业知识库的可扩展检索与合成效果：接入 67 万篇中文教育学核心期刊论文库（全文 Markdown 重建 + 标准 GB/T 7714 著录），并与 Semantic Scholar 国际文献跨语种融合，系统完成高等教育、职业教育与基础教育三篇深度专题报告。",
+        "展现系统面向垂域专业知识库的可扩展检索与合成效果：接入 EduPaper 教育论文数据服务（1977—2025 年共 49 年、291 种北大/南大/CSCD 中文核心期刊，670,822 条元数据与 670,794 篇重建 Markdown 全文，标准 GB/T 7714-2015 著录），并与 Semantic Scholar 国际文献跨语种融合，系统完成高等教育、职业教育与基础教育三篇深度专题报告。",
       edu_kpi_1: "中文教育学学术论文库规模",
       edu_kpi_2: "三篇累计引用同行评议文献（292 中文期刊 + 65 国际）",
       edu_kpi_3: "覆盖中文教育学术期刊种数",
       edu_kpi_4: "结构化引用精度 · 1,623 处行内标注",
       edu_adapter_note:
-        "说明：公开 Apache-2.0 仓库默认内置 13 个免授权/公网检索适配器可开箱即用；67 万篇中文教育学论文库渠道（edu_paper）为研究院内部接入的垂直学术检索适配器，直观展示同一套 5 阶段循证引擎在专业论文库上的落地效果。",
+        "检索接口已同步开源：本仓库内置 13 个公开检索适配器与 EduPaper 原生接口（edu_paper，覆盖 1977—2025 年 291 种核心期刊 670,822 条元数据，支持全文 Markdown 与标准 GB/T 7714-2015 著录）。出于数据授权规范，仓库不提供默认 API Key（未配置 EDU_PAPER_API_KEY 时自动静默跳过）；如需申请密钥，可前往 EduPaper 服务官网或致信 yhguo@mail.ecnu.edu.cn（通常 1 个工作日内审批）。",
+      edu_portal_btn: "访问 EduPaper 服务官网 (search-site.innospark.cn) ↗",
+      edu_apply_btn: "申请 API Key · yhguo@mail.ecnu.edu.cn ↗",
       rep_title: "全部 103 篇完整报告公开可查",
       rep_subtitle:
         "集中收录 DRB1 全量 100 篇中英文报告及 3 篇基于 67 万篇中文教育学论文库生成的垂域专题报告，支持按轨道、学科与关键词检索，一键在工作台读全文或跳转 GitHub 查阅原始 Markdown。",
@@ -360,8 +366,10 @@
       bib_title: "引用方式",
       bib_copy: "复制 BibTeX",
       bib_copied: "已复制！",
+      footer_authors: "宋畅、郭永恒、郝昊",
       footer_org: "华东师范大学 上海智能教育研究院（iAIE, ECNU）",
       footer_repo: "GitHub 仓库",
+      footer_edupaper: "EduPaper 论文数据服务",
       footer_lb: "DRB1 官方榜单",
       footer_contact: "交流与反馈 (Issues)",
       footer_innospark: "启创·InnoSpark 官网",
@@ -507,6 +515,23 @@
     const expLbl = $("#ws-expand-label");
     if (expLbl) {
       expLbl.textContent = state.wsExpanded ? t("ws_collapse") : t("ws_expand");
+    }
+    const bibCode = $("#bibtex-block code");
+    if (bibCode) {
+      const bibAuthor =
+        state.lang === "zh"
+          ? "宋畅, 郭永恒, 郝昊"
+          : "Chang Song and Yongheng Guo and Hao Hao";
+      bibCode.textContent =
+        `@misc{innoresearcher2026,\n` +
+        `  title  = {InnoResearcher: Evidence-Grounded Deep Research Agent\n` +
+        `            with Sequential Rolling-Manuscript Synthesis},\n` +
+        `  author = {${bibAuthor}},\n` +
+        `  howpublished = {Shanghai Institute of AI for Education (iAIE),\n` +
+        `                  East China Normal University},\n` +
+        `  year   = {2026},\n` +
+        `  url    = {https://innoresearcher-home.innospark.cn/}\n` +
+        `}`;
     }
     syncArchitectureAssets();
   }
@@ -1667,6 +1692,11 @@
       state.metrics = metrics;
       state.catalog = catalog;
       state.samples = samples;
+      const qSample = new URLSearchParams(window.location.search).get("sample");
+      if (qSample && samples.some((s) => String(s.id) === String(qSample))) {
+        state.activeSampleId = String(qSample);
+        state.userPickedSample = true;
+      }
       renderAll();
     } catch (err) {
       const crumb = $("#ws-active-crumb");

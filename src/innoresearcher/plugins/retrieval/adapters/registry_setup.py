@@ -6,6 +6,7 @@ from collections.abc import Callable
 from typing import Any
 
 from innoresearcher.plugins.retrieval.adapters.ddg import register_ddg_adapter
+from innoresearcher.plugins.retrieval.adapters.edu_paper import register_edu_paper_adapter
 from innoresearcher.plugins.retrieval.adapters.exa import register_exa_adapter
 from innoresearcher.plugins.retrieval.adapters.github import register_github_adapter
 from innoresearcher.plugins.retrieval.adapters.nasa_ads import register_nasa_ads_adapter
@@ -38,6 +39,7 @@ _REGISTRARS: tuple[Registrar, ...] = (
     register_wayback_adapter,
     register_nasa_ads_adapter,
     register_finance_adapter,
+    register_edu_paper_adapter,
 )
 
 
