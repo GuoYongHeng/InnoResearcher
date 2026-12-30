@@ -257,33 +257,5 @@
     "report_path": "reports/en/062.md",
     "full_data_path": "data/full/062.json",
     "collection": "drb1"
-  },
-  {
-    "id": 1,
-    "lang": "zh",
-    "topic": "Finance & Business",
-    "topic_zh": "金融与商业",
-    "title": "中国九阶层收入与家庭财务状况：分层实证、中产口径与规模测算",
-    "prompt": "收集整理目前中国9阶层实际收入和财务状况，特别研究得出中国的中产有哪些特点，实际中产人数，财力等等",
-    "unique_sources": 172,
-    "evidence_cards": 378,
-    "body_chars": 57665,
-    "table_rows": 81,
-    "total_references": 172,
-    "section_count": 9,
-    "outline": [
-      "执行摘要",
-      "九阶层说法的来源、非官方性质与统计口径映射",
-      "各阶层实际收入：从五等份分组到行业与职业工资",
-      "家庭资产、负债与财富集中度",
-      "九阶层逐层对照：收入区间、家庭资产与负债",
-      "中产界定口径与规模测算：多口径对照",
-      "中产是谁、有多少钱：群体特征与实际财力",
-      "夹心与滑落：中产脆弱性的结构性成因",
-      "结论与决策含义"
-    ],
-    "report_path": "reports/zh/001.md",
-    "full_data_path": "data/full/001.json",
-    "collection": "drb1"
   }
 ]

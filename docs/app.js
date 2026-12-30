@@ -4,10 +4,10 @@
    - Official DRB1 (GPT-5.5 RACE) #2 Overall / #1 Open-Source (56.79) Panel
      + Top-4 Leaderboard Comparison Table
    - Vertical 670k+ Chinese Education Papers Corpus Showcase (3 Live Reports)
-   - Full-Report On-Demand Workspace Viewer (9 curated reports: 3 Edu DB + 6 DRB1;
+   - Full-Report On-Demand Workspace Viewer (8 curated reports: 3 Edu DB + 5 DRB1;
      clickable outline jump, web/DOI/GB-T 7714 citation inspector, fullscreen)
    - Bilingual Vector SVG Architecture Diagram + Zoom Lightbox
-   - Pure-SVG Dark Telemetry Charts + Searchable 103-Report Explorer
+   - Pure-SVG Dark Telemetry Charts + Searchable 102-Report Explorer
    ========================================================================== */
 
 (() => {
@@ -16,7 +16,7 @@
   const REPO_BASE = "https://github.com/SawyerCooper/InnoResearcher/blob/main/";
   const LEADERBOARD_URL =
     "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard";
-  const ASSET_VER = "20261229v1";
+  const ASSET_VER = "20261230v1";
 
   const I18N = {
     en: {
@@ -25,7 +25,7 @@
       nav_architecture: "Architecture",
       nav_capabilities: "Leaderboard",
       nav_edu: "Edu Corpus",
-      nav_reports: "103 Reports",
+      nav_reports: "102 Reports",
       nav_ecosystem: "Ecosystem",
       nav_github: "GitHub Repo",
       hero_badge:
@@ -34,13 +34,13 @@
       hero_title_2: "Built for Verifiable Long-Form Synthesis",
       hero_subtitle:
         "Achieving 56.79 (#2 Overall, #1 Open-Source under Apache-2.0) on DeepResearch Bench (GPT-5.5) with a lightweight DeepSeek-V4.1-Flash backbone, InnoResearcher extends seamlessly from open-web investigation to a 670,000+ Chinese education academic papers corpus with strict whitelist citation traceability.",
-      hero_cta_primary: "Explore 103 Reports",
+      hero_cta_primary: "Explore 102 Reports",
       hero_cta_edu: "670k+ Edu Papers Showcase",
       hero_cta_secondary: "Official DRB1 Leaderboard",
       ws_expand: "Fullscreen",
       ws_collapse: "Exit Fullscreen",
       ws_open_full: "Raw .md on GitHub",
-      ws_sidebar_title: "Curated Full Reports (9)",
+      ws_sidebar_title: "Curated Full Reports (8)",
       filter_all: "All",
       filter_edu: "670k+ Edu",
       ws_sidebar_note:
@@ -124,11 +124,11 @@
         "Adapter open-sourced & ready to plug in: This repository ships with 13 open/public retrieval adapters plus the native edu_paper adapter for EduPaper (1977–2025, 291 core journals, 670,822 records, full-text Markdown + GB/T 7714-2015). No API key (EDU_PAPER_API_KEY) is bundled—it fails open safely when unset. Apply for an academic or developer key via the EduPaper portal or email yhguo@mail.ecnu.edu.cn (typically approved within 1 business day).",
       edu_portal_btn: "EduPaper Service Portal (search-site.innospark.cn) ↗",
       edu_apply_btn: "Request API Key · yhguo@mail.ecnu.edu.cn ↗",
-      rep_title: "All 103 Open Reports, Ready for Inspection",
+      rep_title: "All 102 Open Reports, Ready for Inspection",
       rep_subtitle:
-        "Browse all 100 DeepResearch Bench (DRB1) English & Chinese reports plus 3 vertical reports grounded in the 670,000+ Chinese education papers corpus—directly in the interactive workspace or as raw Markdown on GitHub.",
+        "Browse all 99 DeepResearch Bench (DRB1) English & Chinese reports plus 3 vertical reports grounded in the 670,000+ Chinese education papers corpus—directly in the interactive workspace or as raw Markdown on GitHub.",
       rep_search_ph: "Search by ID, title, prompt, or domain…",
-      rep_tab_all: "All (103)",
+      rep_tab_all: "All (102)",
       rep_tab_edu: "Edu DB (3)",
       rep_all_domains: "All Domains (22 DRB1 + 3 Edu DB)",
       rep_jsonl_link: "Download / View Official DRB1 JSONL (17.5 MB) ↗",
@@ -159,7 +159,7 @@
       meta_k2: "Institution",
       meta_v2: "Shanghai Institute of AI for Education (iAIE), East China Normal University",
       meta_k3: "License & Releases",
-      meta_v3: "Apache-2.0 Open-Source Engine + 100 DRB1 Reports + 3 Edu Paper DB (670k+) Reports",
+      meta_v3: "Apache-2.0 Open-Source Engine + 99 DRB1 Reports + 3 Edu Paper DB (670k+) Reports",
       meta_k4: "DRB1 Submission",
       bib_title: "Citation",
       bib_copy: "Copy BibTeX",
@@ -228,7 +228,7 @@
       nav_architecture: "系统架构",
       nav_capabilities: "榜单与能力",
       nav_edu: "67万论文库",
-      nav_reports: "103 篇报告",
+      nav_reports: "102 篇报告",
       nav_ecosystem: "启创生态",
       nav_github: "GitHub 仓库",
       hero_badge:
@@ -237,13 +237,13 @@
       hero_title_2: "让每一条结论皆有据可循",
       hero_subtitle:
         "基于轻量级 DeepSeek-V4.1-Flash 基座在 DeepResearch Bench（GPT-5.5）官方榜单斩获 56.79 分（全球总榜第 2、Apache-2.0 开源第 1），并支持无缝接入 67 万篇中文教育学核心论文库等垂域学术渠道，以严格白名单溯源契约合成高密度长篇研究报告。",
-      hero_cta_primary: "浏览 103 篇完整报告",
+      hero_cta_primary: "浏览 102 篇完整报告",
       hero_cta_edu: "67 万教育论文库专题",
       hero_cta_secondary: "查看 DRB1 官方榜单",
       ws_expand: "全屏阅读",
       ws_collapse: "退出全屏",
       ws_open_full: "GitHub 原始 .md",
-      ws_sidebar_title: "精选全文工作台（9 篇）",
+      ws_sidebar_title: "精选全文工作台（8 篇）",
       filter_all: "全部",
       filter_edu: "67万论文库",
       ws_sidebar_note:
@@ -326,11 +326,11 @@
         "检索接口已同步开源：本仓库内置 13 个公开检索适配器与 EduPaper 原生接口（edu_paper，覆盖 1977—2025 年 291 种核心期刊 670,822 条元数据，支持全文 Markdown 与标准 GB/T 7714-2015 著录）。出于数据授权规范，仓库不提供默认 API Key（未配置 EDU_PAPER_API_KEY 时自动静默跳过）；如需申请密钥，可前往 EduPaper 服务官网或致信 yhguo@mail.ecnu.edu.cn（通常 1 个工作日内审批）。",
       edu_portal_btn: "访问 EduPaper 服务官网 (search-site.innospark.cn) ↗",
       edu_apply_btn: "申请 API Key · yhguo@mail.ecnu.edu.cn ↗",
-      rep_title: "全部 103 篇完整报告公开可查",
+      rep_title: "全部 102 篇完整报告公开可查",
       rep_subtitle:
-        "集中收录 DRB1 全量 100 篇中英文报告及 3 篇基于 67 万篇中文教育学论文库生成的垂域专题报告，支持按轨道、学科与关键词检索，一键在工作台读全文或跳转 GitHub 查阅原始 Markdown。",
+        "集中收录 DRB1 99 篇中英文报告及 3 篇基于 67 万篇中文教育学论文库生成的垂域专题报告，支持按轨道、学科与关键词检索，一键在工作台读全文或跳转 GitHub 查阅原始 Markdown。",
       rep_search_ph: "按题号、标题、研究问题或学科检索…",
-      rep_tab_all: "全部 (103)",
+      rep_tab_all: "全部 (102)",
       rep_tab_edu: "教育论文库 (3)",
       rep_all_domains: "全部领域（22 学科 + 3 教育专题）",
       rep_jsonl_link: "查看 / 下载 DRB1 官方提交 JSONL (17.5 MB) ↗",
@@ -361,7 +361,7 @@
       meta_k2: "所属单位",
       meta_v2: "华东师范大学 上海智能教育研究院（iAIE）",
       meta_k3: "开源协议与内容",
-      meta_v3: "Apache-2.0 开源引擎 + 100 篇 DRB1 报告 + 3 篇 67 万教育论文库报告",
+      meta_v3: "Apache-2.0 开源引擎 + 99 篇 DRB1 报告 + 3 篇 67 万教育论文库报告",
       meta_k4: "DRB1 官方提交",
       bib_title: "引用方式",
       bib_copy: "复制 BibTeX",
@@ -1378,7 +1378,7 @@
     });
   }
 
-  /* ---------- 103-Report Corpus Explorer ---------- */
+  /* ---------- 102-Report Corpus Explorer ---------- */
   function populateDomainDropdown() {
     const sel = $("#catalog-domain");
     if (!sel || !state.metrics) return;

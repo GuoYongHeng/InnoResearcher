@@ -177,7 +177,7 @@ uv run innoresearcher run \
 
 ## 精选报告导览
 
-以下 **9 篇精选报告**（含 3 篇 67 万中文教育论文库实证 + 6 篇跨学科 DRB1 代表报告）均可在[在线交互工作台](https://innoresearcher-home.innospark.cn/?lang=zh#workspace)完整滚动阅读、按章跳转并点击任意 `[n]` 核验原始网页、DOI 或 GB/T 7714 期刊引文：
+以下 **8 篇精选报告**（含 3 篇 67 万中文教育论文库实证 + 5 篇跨学科 DRB1 代表报告）均可在[在线交互工作台](https://innoresearcher-home.innospark.cn/?lang=zh#workspace)完整滚动阅读、按章跳转并点击任意 `[n]` 核验原始网页、DOI 或 GB/T 7714 期刊引文：
 
 | 编号 | 轨道 | 学科 / 专题 | 报告标题 | 来源数 | 证据卡 | 查阅入口 |
 | :---: | :---: | :--- | :--- | :---: | :---: | :--- |
@@ -189,9 +189,8 @@ uv run innoresearcher run \
 | `014` | DRB1 中文 | 科学与技术 | 全球数学与量子计算交叉团队图谱：五维比较与未来5–10年突破潜力评估 | 369 | 738 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=14#workspace) · [原始 .md](reports/zh/014.md) |
 | `069` | DRB1 英文 | 软件开发 | Google A2A and Anthropic MCP: Layer Differences, Composition Patterns & Trade-offs | 120 | 228 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=en&sample=69#workspace) · [Raw .md](reports/en/069.md) |
 | `062` | DRB1 英文 | 科学与技术 | Scaling Trapped-Ion Quantum Computing: A Comparative Assessment | 279 | 525 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=en&sample=62#workspace) · [Raw .md](reports/en/062.md) |
-| `001` | DRB1 中文 | 金融与商业 | 中国九阶层收入与家庭财务状况：分层实证、中产口径与规模测算 | 172 | 378 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=1#workspace) · [原始 .md](reports/zh/001.md) |
 
-> 查看全部 **103 篇报告**：[`reports/edu/`](reports/edu/)（`edu_01.md–edu_03.md`）、[`reports/zh/`](reports/zh/)（`001.md–050.md`）、[`reports/en/`](reports/en/)（`051.md–100.md`）或网页版[全量检索目录](https://innoresearcher-home.innospark.cn/?lang=zh#reports)。
+> 查看全部 **102 篇报告**：[`reports/edu/`](reports/edu/)（`edu_01.md–edu_03.md`）、[`reports/zh/`](reports/zh/)（`002.md–050.md`）、[`reports/en/`](reports/en/)（`051.md–100.md`）或网页版[全量检索目录](https://innoresearcher-home.innospark.cn/?lang=zh#reports)。
 
 ---
 
@@ -210,12 +209,12 @@ InnoResearcher/
 ├── docs/                                        # GitHub Pages 中英双语交互展示站
 │   ├── index.html · styles.css · app.js         # 完整全文阅读器、引用核验器、榜单表与 SVG 数据图
 │   ├── assets/                                  # 品牌徽标与中/英双语矢量架构图
-│   └── data/                                    # 官方榜单成绩、103 篇检索索引与 9 篇完整全文数据
+│   └── data/                                    # 官方榜单成绩、102 篇检索索引与 8 篇完整全文数据
 ├── data/
 │   └── InnoResearcher_DeepSeek-V4.1-Flash.jsonl # DRB1 官方 100 题提交文件（17.5 MB）
 ├── reports/
 │   ├── edu/                                     # 3 篇 67 万中文教育学论文库实证报告（edu_01.md–edu_03.md）
-│   ├── zh/                                      # 50 篇独立中文 DRB1 报告（001.md–050.md）
+│   ├── zh/                                      # 49 篇独立中文 DRB1 报告（002.md–050.md）
 │   └── en/                                      # 50 篇独立英文 DRB1 报告（051.md–100.md）
 ├── pyproject.toml · .env.example                # Python 3.12+ 打包配置与密钥模板
 ├── README.md · README_zh.md                     # 中英双语仓库说明文档
